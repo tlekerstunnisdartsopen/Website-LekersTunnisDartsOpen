@@ -23,7 +23,7 @@ const CONFIG = {
   formulier: "",
   // Logo: zet je logobestand naast deze pagina en vul de naam in, bijv. "logo.png".
   // Leeg laten = tijdelijk dartbord-icoon.
-  logo: "Logo-LTDO-Wit.png"
+  logo: "LogoLTDO-Wit.png"
 };
 </script>
 
@@ -64,23 +64,78 @@ h2{font:400 clamp(34px,5vw,48px)/1.05 "Bebas Neue",sans-serif;letter-spacing:.02
 .b1{width:55vmax;height:55vmax;background:var(--c1);top:-20vmax;left:-15vmax;animation:drift 18s ease-in-out infinite alternate}
 .b2{width:50vmax;height:50vmax;background:var(--c2);bottom:-22vmax;right:-15vmax;animation:drift 22s ease-in-out infinite alternate-reverse}
 .b3{width:28vmax;height:28vmax;background:var(--c3);top:40%;left:55%;opacity:.07}
-.rings{position:absolute;left:50%;top:44vh;width:min(140vmin,1300px);transform:translate(-50%,-50%);opacity:.09}
+.rings{position:absolute;left:50%;top:44vh;width:min(140vmin,1300px);transform:translate(-50%,-50%);opacity:.16}
+.rings .bd{fill:#0d0d0d}.rings .sd{fill:#161616}.rings .sl{fill:#d9d9d9}.rings .rt{fill:var(--c1)}.rings .rg{fill:var(--c2)}
+.rings .wire{fill:none;stroke:#bfc3c9;stroke-width:.8}.rings text{fill:#fff;font:400 26px "Bebas Neue",sans-serif;text-anchor:middle;dominant-baseline:central}
 .bgfx::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 30%,var(--bg) 85%)}
 @keyframes drift{to{transform:translate(8vmax,6vmax) scale(1.1)}}
 </style>
 <div class="bgfx" aria-hidden="true">
   <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
-  <svg class="rings" viewBox="0 0 200 200" fill="none" stroke="#fff" stroke-width=".6">
-    <circle cx="100" cy="100" r="98"/><circle cx="100" cy="100" r="78"/><circle cx="100" cy="100" r="72"/>
-    <circle cx="100" cy="100" r="48"/><circle cx="100" cy="100" r="42"/><circle cx="100" cy="100" r="10"/><circle cx="100" cy="100" r="4"/>
-    <g id="spk"><line x1="100" y1="2" x2="100" y2="90"/></g>
-    <use href="#spk" transform="rotate(18 100 100)"/><use href="#spk" transform="rotate(36 100 100)"/><use href="#spk" transform="rotate(54 100 100)"/>
-    <use href="#spk" transform="rotate(72 100 100)"/><use href="#spk" transform="rotate(90 100 100)"/><use href="#spk" transform="rotate(108 100 100)"/>
-    <use href="#spk" transform="rotate(126 100 100)"/><use href="#spk" transform="rotate(144 100 100)"/><use href="#spk" transform="rotate(162 100 100)"/>
-    <use href="#spk" transform="rotate(180 100 100)"/><use href="#spk" transform="rotate(198 100 100)"/><use href="#spk" transform="rotate(216 100 100)"/>
-    <use href="#spk" transform="rotate(234 100 100)"/><use href="#spk" transform="rotate(252 100 100)"/><use href="#spk" transform="rotate(270 100 100)"/>
-    <use href="#spk" transform="rotate(288 100 100)"/><use href="#spk" transform="rotate(306 100 100)"/><use href="#spk" transform="rotate(324 100 100)"/>
-    <use href="#spk" transform="rotate(342 100 100)"/>
+  <svg class="rings" viewBox="-230 -230 460 460">
+    <circle r="226" class="bd"/>
+    <path class="sd" d="M-2.50 -15.80L-15.49 -97.78A99 99 0 0 1 15.49 -97.78L2.50 -15.80A16 16 0 0 0 -2.50 -15.80ZM-16.74 -105.68L-25.34 -160.01A162 162 0 0 1 25.34 -160.01L16.74 -105.68A107 107 0 0 0 -16.74 -105.68Z"/>
+    <path class="rt" d="M-15.49 -97.78L-16.74 -105.68A107 107 0 0 1 16.74 -105.68L15.49 -97.78A99 99 0 0 0 -15.49 -97.78ZM-25.34 -160.01L-26.59 -167.91A170 170 0 0 1 26.59 -167.91L25.34 -160.01A162 162 0 0 0 -25.34 -160.01Z"/>
+    <text x="0.00" y="-198.00" transform="rotate(0 0.00 -198.00)">20</text>
+    <path class="sl" d="M2.50 -15.80L15.49 -97.78A99 99 0 0 1 44.95 -88.21L7.26 -14.26A16 16 0 0 0 2.50 -15.80ZM16.74 -105.68L25.34 -160.01A162 162 0 0 1 73.55 -144.34L48.58 -95.34A107 107 0 0 0 16.74 -105.68Z"/>
+    <path class="rg" d="M15.49 -97.78L16.74 -105.68A107 107 0 0 1 48.58 -95.34L44.95 -88.21A99 99 0 0 0 15.49 -97.78ZM25.34 -160.01L26.59 -167.91A170 170 0 0 1 77.18 -151.47L73.55 -144.34A162 162 0 0 0 25.34 -160.01Z"/>
+    <text x="61.19" y="-188.31" transform="rotate(18 61.19 -188.31)">1</text>
+    <path class="sd" d="M7.26 -14.26L44.95 -88.21A99 99 0 0 1 70.00 -70.00L11.31 -11.31A16 16 0 0 0 7.26 -14.26ZM48.58 -95.34L73.55 -144.34A162 162 0 0 1 114.55 -114.55L75.66 -75.66A107 107 0 0 0 48.58 -95.34Z"/>
+    <path class="rt" d="M44.95 -88.21L48.58 -95.34A107 107 0 0 1 75.66 -75.66L70.00 -70.00A99 99 0 0 0 44.95 -88.21ZM73.55 -144.34L77.18 -151.47A170 170 0 0 1 120.21 -120.21L114.55 -114.55A162 162 0 0 0 73.55 -144.34Z"/>
+    <text x="116.38" y="-160.19" transform="rotate(36 116.38 -160.19)">18</text>
+    <path class="sl" d="M11.31 -11.31L70.00 -70.00A99 99 0 0 1 88.21 -44.95L14.26 -7.26A16 16 0 0 0 11.31 -11.31ZM75.66 -75.66L114.55 -114.55A162 162 0 0 1 144.34 -73.55L95.34 -48.58A107 107 0 0 0 75.66 -75.66Z"/>
+    <path class="rg" d="M70.00 -70.00L75.66 -75.66A107 107 0 0 1 95.34 -48.58L88.21 -44.95A99 99 0 0 0 70.00 -70.00ZM114.55 -114.55L120.21 -120.21A170 170 0 0 1 151.47 -77.18L144.34 -73.55A162 162 0 0 0 114.55 -114.55Z"/>
+    <text x="160.19" y="-116.38" transform="rotate(54 160.19 -116.38)">4</text>
+    <path class="sd" d="M14.26 -7.26L88.21 -44.95A99 99 0 0 1 97.78 -15.49L15.80 -2.50A16 16 0 0 0 14.26 -7.26ZM95.34 -48.58L144.34 -73.55A162 162 0 0 1 160.01 -25.34L105.68 -16.74A107 107 0 0 0 95.34 -48.58Z"/>
+    <path class="rt" d="M88.21 -44.95L95.34 -48.58A107 107 0 0 1 105.68 -16.74L97.78 -15.49A99 99 0 0 0 88.21 -44.95ZM144.34 -73.55L151.47 -77.18A170 170 0 0 1 167.91 -26.59L160.01 -25.34A162 162 0 0 0 144.34 -73.55Z"/>
+    <text x="188.31" y="-61.19" transform="rotate(72 188.31 -61.19)">13</text>
+    <path class="sl" d="M15.80 -2.50L97.78 -15.49A99 99 0 0 1 97.78 15.49L15.80 2.50A16 16 0 0 0 15.80 -2.50ZM105.68 -16.74L160.01 -25.34A162 162 0 0 1 160.01 25.34L105.68 16.74A107 107 0 0 0 105.68 -16.74Z"/>
+    <path class="rg" d="M97.78 -15.49L105.68 -16.74A107 107 0 0 1 105.68 16.74L97.78 15.49A99 99 0 0 0 97.78 -15.49ZM160.01 -25.34L167.91 -26.59A170 170 0 0 1 167.91 26.59L160.01 25.34A162 162 0 0 0 160.01 -25.34Z"/>
+    <text x="198.00" y="-0.00" transform="rotate(90 198.00 -0.00)">6</text>
+    <path class="sd" d="M15.80 2.50L97.78 15.49A99 99 0 0 1 88.21 44.95L14.26 7.26A16 16 0 0 0 15.80 2.50ZM105.68 16.74L160.01 25.34A162 162 0 0 1 144.34 73.55L95.34 48.58A107 107 0 0 0 105.68 16.74Z"/>
+    <path class="rt" d="M97.78 15.49L105.68 16.74A107 107 0 0 1 95.34 48.58L88.21 44.95A99 99 0 0 0 97.78 15.49ZM160.01 25.34L167.91 26.59A170 170 0 0 1 151.47 77.18L144.34 73.55A162 162 0 0 0 160.01 25.34Z"/>
+    <text x="188.31" y="61.19" transform="rotate(-72 188.31 61.19)">10</text>
+    <path class="sl" d="M14.26 7.26L88.21 44.95A99 99 0 0 1 70.00 70.00L11.31 11.31A16 16 0 0 0 14.26 7.26ZM95.34 48.58L144.34 73.55A162 162 0 0 1 114.55 114.55L75.66 75.66A107 107 0 0 0 95.34 48.58Z"/>
+    <path class="rg" d="M88.21 44.95L95.34 48.58A107 107 0 0 1 75.66 75.66L70.00 70.00A99 99 0 0 0 88.21 44.95ZM144.34 73.55L151.47 77.18A170 170 0 0 1 120.21 120.21L114.55 114.55A162 162 0 0 0 144.34 73.55Z"/>
+    <text x="160.19" y="116.38" transform="rotate(-54 160.19 116.38)">15</text>
+    <path class="sd" d="M11.31 11.31L70.00 70.00A99 99 0 0 1 44.95 88.21L7.26 14.26A16 16 0 0 0 11.31 11.31ZM75.66 75.66L114.55 114.55A162 162 0 0 1 73.55 144.34L48.58 95.34A107 107 0 0 0 75.66 75.66Z"/>
+    <path class="rt" d="M70.00 70.00L75.66 75.66A107 107 0 0 1 48.58 95.34L44.95 88.21A99 99 0 0 0 70.00 70.00ZM114.55 114.55L120.21 120.21A170 170 0 0 1 77.18 151.47L73.55 144.34A162 162 0 0 0 114.55 114.55Z"/>
+    <text x="116.38" y="160.19" transform="rotate(-36 116.38 160.19)">2</text>
+    <path class="sl" d="M7.26 14.26L44.95 88.21A99 99 0 0 1 15.49 97.78L2.50 15.80A16 16 0 0 0 7.26 14.26ZM48.58 95.34L73.55 144.34A162 162 0 0 1 25.34 160.01L16.74 105.68A107 107 0 0 0 48.58 95.34Z"/>
+    <path class="rg" d="M44.95 88.21L48.58 95.34A107 107 0 0 1 16.74 105.68L15.49 97.78A99 99 0 0 0 44.95 88.21ZM73.55 144.34L77.18 151.47A170 170 0 0 1 26.59 167.91L25.34 160.01A162 162 0 0 0 73.55 144.34Z"/>
+    <text x="61.19" y="188.31" transform="rotate(-18 61.19 188.31)">17</text>
+    <path class="sd" d="M2.50 15.80L15.49 97.78A99 99 0 0 1 -15.49 97.78L-2.50 15.80A16 16 0 0 0 2.50 15.80ZM16.74 105.68L25.34 160.01A162 162 0 0 1 -25.34 160.01L-16.74 105.68A107 107 0 0 0 16.74 105.68Z"/>
+    <path class="rt" d="M15.49 97.78L16.74 105.68A107 107 0 0 1 -16.74 105.68L-15.49 97.78A99 99 0 0 0 15.49 97.78ZM25.34 160.01L26.59 167.91A170 170 0 0 1 -26.59 167.91L-25.34 160.01A162 162 0 0 0 25.34 160.01Z"/>
+    <text x="0.00" y="198.00" transform="rotate(0 0.00 198.00)">3</text>
+    <path class="sl" d="M-2.50 15.80L-15.49 97.78A99 99 0 0 1 -44.95 88.21L-7.26 14.26A16 16 0 0 0 -2.50 15.80ZM-16.74 105.68L-25.34 160.01A162 162 0 0 1 -73.55 144.34L-48.58 95.34A107 107 0 0 0 -16.74 105.68Z"/>
+    <path class="rg" d="M-15.49 97.78L-16.74 105.68A107 107 0 0 1 -48.58 95.34L-44.95 88.21A99 99 0 0 0 -15.49 97.78ZM-25.34 160.01L-26.59 167.91A170 170 0 0 1 -77.18 151.47L-73.55 144.34A162 162 0 0 0 -25.34 160.01Z"/>
+    <text x="-61.19" y="188.31" transform="rotate(18 -61.19 188.31)">19</text>
+    <path class="sd" d="M-7.26 14.26L-44.95 88.21A99 99 0 0 1 -70.00 70.00L-11.31 11.31A16 16 0 0 0 -7.26 14.26ZM-48.58 95.34L-73.55 144.34A162 162 0 0 1 -114.55 114.55L-75.66 75.66A107 107 0 0 0 -48.58 95.34Z"/>
+    <path class="rt" d="M-44.95 88.21L-48.58 95.34A107 107 0 0 1 -75.66 75.66L-70.00 70.00A99 99 0 0 0 -44.95 88.21ZM-73.55 144.34L-77.18 151.47A170 170 0 0 1 -120.21 120.21L-114.55 114.55A162 162 0 0 0 -73.55 144.34Z"/>
+    <text x="-116.38" y="160.19" transform="rotate(36 -116.38 160.19)">7</text>
+    <path class="sl" d="M-11.31 11.31L-70.00 70.00A99 99 0 0 1 -88.21 44.95L-14.26 7.26A16 16 0 0 0 -11.31 11.31ZM-75.66 75.66L-114.55 114.55A162 162 0 0 1 -144.34 73.55L-95.34 48.58A107 107 0 0 0 -75.66 75.66Z"/>
+    <path class="rg" d="M-70.00 70.00L-75.66 75.66A107 107 0 0 1 -95.34 48.58L-88.21 44.95A99 99 0 0 0 -70.00 70.00ZM-114.55 114.55L-120.21 120.21A170 170 0 0 1 -151.47 77.18L-144.34 73.55A162 162 0 0 0 -114.55 114.55Z"/>
+    <text x="-160.19" y="116.38" transform="rotate(54 -160.19 116.38)">16</text>
+    <path class="sd" d="M-14.26 7.26L-88.21 44.95A99 99 0 0 1 -97.78 15.49L-15.80 2.50A16 16 0 0 0 -14.26 7.26ZM-95.34 48.58L-144.34 73.55A162 162 0 0 1 -160.01 25.34L-105.68 16.74A107 107 0 0 0 -95.34 48.58Z"/>
+    <path class="rt" d="M-88.21 44.95L-95.34 48.58A107 107 0 0 1 -105.68 16.74L-97.78 15.49A99 99 0 0 0 -88.21 44.95ZM-144.34 73.55L-151.47 77.18A170 170 0 0 1 -167.91 26.59L-160.01 25.34A162 162 0 0 0 -144.34 73.55Z"/>
+    <text x="-188.31" y="61.19" transform="rotate(72 -188.31 61.19)">8</text>
+    <path class="sl" d="M-15.80 2.50L-97.78 15.49A99 99 0 0 1 -97.78 -15.49L-15.80 -2.50A16 16 0 0 0 -15.80 2.50ZM-105.68 16.74L-160.01 25.34A162 162 0 0 1 -160.01 -25.34L-105.68 -16.74A107 107 0 0 0 -105.68 16.74Z"/>
+    <path class="rg" d="M-97.78 15.49L-105.68 16.74A107 107 0 0 1 -105.68 -16.74L-97.78 -15.49A99 99 0 0 0 -97.78 15.49ZM-160.01 25.34L-167.91 26.59A170 170 0 0 1 -167.91 -26.59L-160.01 -25.34A162 162 0 0 0 -160.01 25.34Z"/>
+    <text x="-198.00" y="0.00" transform="rotate(270 -198.00 0.00)">11</text>
+    <path class="sd" d="M-15.80 -2.50L-97.78 -15.49A99 99 0 0 1 -88.21 -44.95L-14.26 -7.26A16 16 0 0 0 -15.80 -2.50ZM-105.68 -16.74L-160.01 -25.34A162 162 0 0 1 -144.34 -73.55L-95.34 -48.58A107 107 0 0 0 -105.68 -16.74Z"/>
+    <path class="rt" d="M-97.78 -15.49L-105.68 -16.74A107 107 0 0 1 -95.34 -48.58L-88.21 -44.95A99 99 0 0 0 -97.78 -15.49ZM-160.01 -25.34L-167.91 -26.59A170 170 0 0 1 -151.47 -77.18L-144.34 -73.55A162 162 0 0 0 -160.01 -25.34Z"/>
+    <text x="-188.31" y="-61.19" transform="rotate(288 -188.31 -61.19)">14</text>
+    <path class="sl" d="M-14.26 -7.26L-88.21 -44.95A99 99 0 0 1 -70.00 -70.00L-11.31 -11.31A16 16 0 0 0 -14.26 -7.26ZM-95.34 -48.58L-144.34 -73.55A162 162 0 0 1 -114.55 -114.55L-75.66 -75.66A107 107 0 0 0 -95.34 -48.58Z"/>
+    <path class="rg" d="M-88.21 -44.95L-95.34 -48.58A107 107 0 0 1 -75.66 -75.66L-70.00 -70.00A99 99 0 0 0 -88.21 -44.95ZM-144.34 -73.55L-151.47 -77.18A170 170 0 0 1 -120.21 -120.21L-114.55 -114.55A162 162 0 0 0 -144.34 -73.55Z"/>
+    <text x="-160.19" y="-116.38" transform="rotate(306 -160.19 -116.38)">9</text>
+    <path class="sd" d="M-11.31 -11.31L-70.00 -70.00A99 99 0 0 1 -44.95 -88.21L-7.26 -14.26A16 16 0 0 0 -11.31 -11.31ZM-75.66 -75.66L-114.55 -114.55A162 162 0 0 1 -73.55 -144.34L-48.58 -95.34A107 107 0 0 0 -75.66 -75.66Z"/>
+    <path class="rt" d="M-70.00 -70.00L-75.66 -75.66A107 107 0 0 1 -48.58 -95.34L-44.95 -88.21A99 99 0 0 0 -70.00 -70.00ZM-114.55 -114.55L-120.21 -120.21A170 170 0 0 1 -77.18 -151.47L-73.55 -144.34A162 162 0 0 0 -114.55 -114.55Z"/>
+    <text x="-116.38" y="-160.19" transform="rotate(324 -116.38 -160.19)">12</text>
+    <path class="sl" d="M-7.26 -14.26L-44.95 -88.21A99 99 0 0 1 -15.49 -97.78L-2.50 -15.80A16 16 0 0 0 -7.26 -14.26ZM-48.58 -95.34L-73.55 -144.34A162 162 0 0 1 -25.34 -160.01L-16.74 -105.68A107 107 0 0 0 -48.58 -95.34Z"/>
+    <path class="rg" d="M-44.95 -88.21L-48.58 -95.34A107 107 0 0 1 -16.74 -105.68L-15.49 -97.78A99 99 0 0 0 -44.95 -88.21ZM-73.55 -144.34L-77.18 -151.47A170 170 0 0 1 -26.59 -167.91L-25.34 -160.01A162 162 0 0 0 -73.55 -144.34Z"/>
+    <text x="-61.19" y="-188.31" transform="rotate(342 -61.19 -188.31)">5</text>
+    <circle r="16" class="rt"/><circle r="6.4" class="rg"/>
+    <g class="wire"><circle r="170"/><circle r="162"/><circle r="107"/><circle r="99"/><circle r="16"/><circle r="6.4"/><line x1="-2.50" y1="-15.80" x2="-26.59" y2="-167.91"/><line x1="2.50" y1="-15.80" x2="26.59" y2="-167.91"/><line x1="7.26" y1="-14.26" x2="77.18" y2="-151.47"/><line x1="11.31" y1="-11.31" x2="120.21" y2="-120.21"/><line x1="14.26" y1="-7.26" x2="151.47" y2="-77.18"/><line x1="15.80" y1="-2.50" x2="167.91" y2="-26.59"/><line x1="15.80" y1="2.50" x2="167.91" y2="26.59"/><line x1="14.26" y1="7.26" x2="151.47" y2="77.18"/><line x1="11.31" y1="11.31" x2="120.21" y2="120.21"/><line x1="7.26" y1="14.26" x2="77.18" y2="151.47"/><line x1="2.50" y1="15.80" x2="26.59" y2="167.91"/><line x1="-2.50" y1="15.80" x2="-26.59" y2="167.91"/><line x1="-7.26" y1="14.26" x2="-77.18" y2="151.47"/><line x1="-11.31" y1="11.31" x2="-120.21" y2="120.21"/><line x1="-14.26" y1="7.26" x2="-151.47" y2="77.18"/><line x1="-15.80" y1="2.50" x2="-167.91" y2="26.59"/><line x1="-15.80" y1="-2.50" x2="-167.91" y2="-26.59"/><line x1="-14.26" y1="-7.26" x2="-151.47" y2="-77.18"/><line x1="-11.31" y1="-11.31" x2="-120.21" y2="-120.21"/><line x1="-7.26" y1="-14.26" x2="-77.18" y2="-151.47"/></g>
   </svg>
 </div>
 
@@ -148,6 +203,8 @@ h2{font:400 clamp(34px,5vw,48px)/1.05 "Bebas Neue",sans-serif;letter-spacing:.02
 <style>
 .info{padding:clamp(40px,6vw,80px) 0}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.intro{max-width:720px;margin:0 0 28px;font-size:17px;color:#d7dae3}
+.intro b{color:var(--c1)}
 .card{padding:26px 24px}
 .card .ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;margin-bottom:14px;background:linear-gradient(135deg,var(--c1),var(--c2));font-size:22px}
 .card h3{margin:0 0 6px;font-size:19px}
@@ -157,6 +214,7 @@ h2{font:400 clamp(34px,5vw,48px)/1.05 "Bebas Neue",sans-serif;letter-spacing:.02
 <section class="info">
   <div class="wrap">
     <h2>Het toernooi</h2>
+    <p class="intro">Wat begon als een onderling toernooi onder vrienden, groeide uit tot een avond om nooit te vergeten. Na het succes van de besloten editie pakken we het nu groots aan: <b>'T Lekers Tunnis Darts Open</b> is hét darttoernooi van <b>Sint Anthonis en Ledeacker</b>, en dit keer mag iedereen meedoen. Of je nu wekelijks gooit of alleen op verjaardagen een pijltje waagt, schrijf je in en maak deze eerste officiële editie mee!</p>
     <div class="cards">
       <div class="card glass">
         <div class="ico">🎯</div>
