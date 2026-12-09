@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>'T Lekers Tunnis Darts Open</title>
+<meta name="claude:search" content="Eventwebsite voor een dorps-darttoernooi met een grote aftelklok in het midden. Donkere achtergrond met kleurverlopen en glazen kaarten, info over datum en locatie en onderaan een aanmeldformulier. Lijkt op een toernooiposter of event-landingspagina.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+
+<script>
+/* =========================================================
+   INSTELLINGEN: hier pas je het meeste aan
+   ========================================================= */
+const CONFIG = {
+  // Start van het toernooi (jaar-maand-dagTuur:minuut). De klok telt hier naartoe.
+  start: "2027-02-26T19:00",
+  // Einde van het toernooi (daarna toont de klok een bedankje).
+  einde: "2027-02-27T23:59",
+  // Link naar je Google Form. Laat leeg ("") zolang het formulier er nog niet is.
+  // Tip: gebruik de link die eindigt op /viewform
+  formulier: "",
+  // Logo: zet je logobestand naast deze pagina en vul de naam in, bijv. "logo.png".
+  // Leeg laten = tijdelijk dartbord-icoon.
+  logo: "logo-wit.png"
+};
+</script>
+
+<style>
+/* VOICE: feestelijk dorpstoernooi, kroeg-avond, maar strak afgewerkt
+   IDEA: een verlicht dartbord in een donkere zaal, de klok als scorebord
+   PICTURE: de aftelklok zelf, groot in glazen panelen, met dartbord-ringen erachter
+   COLOUR and TYPE: nachtblauw-zwart, dartbord-rood en -groen, goud als accent. Bebas Neue + Inter
+   LAYOUT: gecentreerde hero met klok, daaronder info-kaarten, onderaan het aanmeldformulier */
+
+/* ---- KLEUREN: vervang deze 3 door de kleuren van het logo ---- */
+:root{
+  --c1:#37c48e;   /* hoofdkleur (turquoise) */
+  --c2:#424242;   /* tweede kleur (grijs/zwart) */
+  --c3:#ffffff;   /* accent (wit) */
+  --bg:#07080d;
+  --ink:#f4f5f8;
+  --muted:#a6abbd;
+  --glass:rgba(255,255,255,.06);
+  --line:rgba(255,255,255,.14);
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.glass{background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.03));border:1px solid var(--line);border-radius:22px;backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);box-shadow:0 20px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(5vw,16px)}
+h2{font:400 clamp(34px,5vw,48px)/1.05 "Bebas Neue",sans-serif;letter-spacing:.02em;margin:0 0 18px;text-wrap:balance}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ACHTERGROND: kleurvlekken + dartbord-ringen -->
+<style>
+.bgfx{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55}
+.b1{width:55vmax;height:55vmax;background:var(--c1);top:-20vmax;left:-15vmax;animation:drift 18s ease-in-out infinite alternate}
+.b2{width:50vmax;height:50vmax;background:var(--c2);bottom:-22vmax;right:-15vmax;animation:drift 22s ease-in-out infinite alternate-reverse}
+.b3{width:28vmax;height:28vmax;background:var(--c3);top:40%;left:55%;opacity:.07}
+.rings{position:absolute;left:50%;top:44vh;width:min(140vmin,1300px);transform:translate(-50%,-50%);opacity:.09}
+.bgfx::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 30%,var(--bg) 85%)}
+@keyframes drift{to{transform:translate(8vmax,6vmax) scale(1.1)}}
+</style>
+<div class="bgfx" aria-hidden="true">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <svg class="rings" viewBox="0 0 200 200" fill="none" stroke="#fff" stroke-width=".6">
+    <circle cx="100" cy="100" r="98"/><circle cx="100" cy="100" r="78"/><circle cx="100" cy="100" r="72"/>
+    <circle cx="100" cy="100" r="48"/><circle cx="100" cy="100" r="42"/><circle cx="100" cy="100" r="10"/><circle cx="100" cy="100" r="4"/>
+    <g id="spk"><line x1="100" y1="2" x2="100" y2="90"/></g>
+    <use href="#spk" transform="rotate(18 100 100)"/><use href="#spk" transform="rotate(36 100 100)"/><use href="#spk" transform="rotate(54 100 100)"/>
+    <use href="#spk" transform="rotate(72 100 100)"/><use href="#spk" transform="rotate(90 100 100)"/><use href="#spk" transform="rotate(108 100 100)"/>
+    <use href="#spk" transform="rotate(126 100 100)"/><use href="#spk" transform="rotate(144 100 100)"/><use href="#spk" transform="rotate(162 100 100)"/>
+    <use href="#spk" transform="rotate(180 100 100)"/><use href="#spk" transform="rotate(198 100 100)"/><use href="#spk" transform="rotate(216 100 100)"/>
+    <use href="#spk" transform="rotate(234 100 100)"/><use href="#spk" transform="rotate(252 100 100)"/><use href="#spk" transform="rotate(270 100 100)"/>
+    <use href="#spk" transform="rotate(288 100 100)"/><use href="#spk" transform="rotate(306 100 100)"/><use href="#spk" transform="rotate(324 100 100)"/>
+    <use href="#spk" transform="rotate(342 100 100)"/>
+  </svg>
+</div>
+
+<!-- HERO MET AFTELKLOK -->
+<style>
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px max(5vw,16px) 64px;gap:22px}
+.logo{width:clamp(90px,14vw,130px);aspect-ratio:1;display:grid;place-items:center;border-radius:50%;padding:10px}
+.logo img,.logo svg{width:100%;height:100%;object-fit:contain}
+.logo.has-img{width:min(92vw,620px);aspect-ratio:auto;border-radius:0;padding:0;background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.logo.has-img img{height:auto;filter:drop-shadow(0 10px 40px color-mix(in srgb,var(--c1) 35%,transparent))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.title{font:400 clamp(44px,9vw,104px)/.92 "Bebas Neue",sans-serif;letter-spacing:.015em;margin:0;text-wrap:balance;background:linear-gradient(100deg,#fff 20%,var(--c3) 50%,#fff 80%);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+.title span{display:block;font-size:.55em;letter-spacing:.12em;margin-top:6px}
+@keyframes shine{to{background-position:-200% center}}
+.meta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.pill{padding:8px 16px;border-radius:999px;font-weight:500;font-size:15px;white-space:nowrap}
+.pill b{color:var(--c3);font-weight:700}
+.clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,2vw,20px);width:min(100%,860px);margin-top:10px}
+.unit{padding:clamp(14px,3vw,28px) 6px clamp(12px,2vw,20px);position:relative;overflow:hidden}
+.unit::before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,color-mix(in srgb,var(--c1) 30%,transparent),transparent 55%,color-mix(in srgb,var(--c2) 30%,transparent));opacity:.7}
+.num{position:relative;display:block;font:400 clamp(48px,12vw,128px)/1 "Bebas Neue",sans-serif;font-variant-numeric:tabular-nums;text-shadow:0 0 30px rgba(255,255,255,.25)}
+.lbl{position:relative;display:block;color:var(--muted);font-size:clamp(13px,1.6vw,16px);font-weight:500;margin-top:4px}
+.done{font:400 clamp(36px,7vw,72px)/1 "Bebas Neue",sans-serif;padding:28px 36px;display:none}
+.note{display:flex;gap:12px;align-items:flex-start;max-width:640px;padding:14px 18px;border-radius:16px;text-align:left;font-size:15px;border-color:color-mix(in srgb,var(--c3) 45%,transparent)}
+.note svg{flex:none;margin-top:2px}
+.cta{display:inline-block;margin-top:6px;padding:14px 30px;border-radius:999px;font-weight:700;color:#fff;text-decoration:none;background:linear-gradient(100deg,var(--c1),var(--c2));box-shadow:0 10px 30px color-mix(in srgb,var(--c1) 45%,transparent);transition:transform .2s}
+.cta:hover{transform:translateY(-2px)}
+.cta:focus-visible,a:focus-visible{outline:3px solid var(--c3);outline-offset:3px}
+@media(max-width:520px){.clock{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header class="hero">
+  <div class="logo glass" id="logo">
+    <svg viewBox="0 0 100 100" aria-label="Dartbord">
+      <circle cx="50" cy="50" r="46" fill="#111"/>
+      <circle cx="50" cy="50" r="40" fill="none" stroke="var(--c1)" stroke-width="6"/>
+      <circle cx="50" cy="50" r="26" fill="none" stroke="var(--c2)" stroke-width="5"/>
+      <circle cx="50" cy="50" r="9" fill="var(--c2)"/><circle cx="50" cy="50" r="4" fill="var(--c1)"/>
+    </svg>
+  </div>
+
+  <h1 class="title">'T Lekers Tunnis<span>Darts Open</span></h1>
+
+  <div class="meta">
+    <div class="pill glass">📅 <b>26 &amp; 27 februari 2027</b></div>
+    <div class="pill glass">📍 'T Dorpshuus, Ledeacker</div>
+  </div>
+
+  <div class="clock" id="clock" aria-live="polite">
+    <div class="unit glass"><span class="num" id="d">00</span><span class="lbl">dagen</span></div>
+    <div class="unit glass"><span class="num" id="h">00</span><span class="lbl">uren</span></div>
+    <div class="unit glass"><span class="num" id="m">00</span><span class="lbl">minuten</span></div>
+    <div class="unit glass"><span class="num" id="s">00</span><span class="lbl">seconden</span></div>
+  </div>
+  <div class="done glass" id="done"></div>
+
+  <div class="note glass">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--c3)" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 7v6M12 17h.01"/></svg>
+    <span><b>Onder voorbehoud:</b> de precieze planning hangt af van het aantal deelnemers. Zodra de inschrijvingen binnen zijn, maken we het schema bekend.</span>
+  </div>
+
+  <a class="cta" href="#aanmelden">Meld je aan</a>
+</header>
+
+<!-- INFO -->
+<style>
+.info{padding:clamp(40px,6vw,80px) 0}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{padding:26px 24px}
+.card .ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;margin-bottom:14px;background:linear-gradient(135deg,var(--c1),var(--c2));font-size:22px}
+.card h3{margin:0 0 6px;font-size:19px}
+.card p{margin:0;color:var(--muted)}
+@media(max-width:800px){.cards{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="info">
+  <div class="wrap">
+    <h2>Het toernooi</h2>
+    <div class="cards">
+      <div class="card glass">
+        <div class="ico">🎯</div>
+        <h3>Wanneer</h3>
+        <p>Vrijdag 26 en zaterdag 27 februari 2027. Tijden volgen zodra het aantal deelnemers bekend is.</p>
+      </div>
+      <div class="card glass">
+        <div class="ico">🏠</div>
+        <h3>Waar</h3>
+        <p>'T Dorpshuus in Ledeacker. Gezelligheid, een hapje en een drankje gegarandeerd.</p>
+      </div>
+      <div class="card glass">
+        <div class="ico">✍️</div>
+        <h3>Meedoen</h3>
+        <p>Schrijf je in via het formulier hieronder. Vol is vol, dus wacht niet te lang.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AANMELDFORMULIER -->
+<style>
+.signup{padding:0 0 clamp(50px,7vw,90px)}
+.formbox{padding:clamp(18px,3vw,32px);text-align:center}
+.formbox iframe{width:100%;height:1100px;border:0;border-radius:14px;background:#fff}
+.soon{padding:30px 10px}
+.soon p{color:var(--muted);margin:6px 0 0}
+.alt{display:inline-block;margin-top:14px;color:var(--c3);font-weight:500}
+</style>
+<section class="signup" id="aanmelden">
+  <div class="wrap">
+    <h2>Aanmelden</h2>
+    <div class="formbox glass" id="formbox">
+      <div class="soon">
+        <h3 style="margin:0;font-size:22px">Het aanmeldformulier komt eraan</h3>
+        <p>Houd deze pagina in de gaten, binnenkort kun je je hier inschrijven.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<style>
+footer{text-align:center;color:var(--muted);font-size:14px;padding:26px 16px 40px;border-top:1px solid var(--line)}
+</style>
+<footer>'T Lekers Tunnis Darts Open · 'T Dorpshuus Ledeacker · 2027</footer>
+
+<script>
+{
+  // Logo
+  if (CONFIG.logo) {
+    const el = document.getElementById('logo');
+    el.innerHTML = '';
+    el.classList.add('has-img');
+    document.querySelector('.title').classList.add('sr'); // naam staat al in het logo
+    const img = new Image();
+    img.src = CONFIG.logo;
+    img.alt = "Logo 'T Lekers Tunnis Darts Open";
+    el.appendChild(img);
+  }
+
+  // Google Form
+  if (CONFIG.formulier) {
+    const box = document.getElementById('formbox');
+    const url = CONFIG.formulier.split('?')[0];
+    box.innerHTML = '';
+    const fr = document.createElement('iframe');
+    fr.src = url + '?embedded=true';
+    fr.title = 'Aanmeldformulier';
+    fr.loading = 'lazy';
+    const a = document.createElement('a');
+    a.className = 'alt';
+    a.href = url;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.textContent = 'Formulier niet zichtbaar? Open het hier';
+    box.append(fr, a);
+  }
+
+  // Aftelklok
+  const start = new Date(CONFIG.start).getTime();
+  const einde = new Date(CONFIG.einde).getTime();
+  const $ = id => document.getElementById(id);
+  const pad = n => String(n).padStart(2, '0');
+  const tick = () => {
+    const now = Date.now();
+    let diff = start - now;
+    if (diff <= 0) {
+      $('clock').style.display = 'none';
+      const done = $('done');
+      done.style.display = 'block';
+      done.textContent = now < einde ? 'Game on! Het toernooi is begonnen 🎯' : 'Bedankt voor een topeditie!';
+      clearInterval(timer);
+      return;
+    }
+    const d = Math.floor(diff / 864e5); diff -= d * 864e5;
+    const h = Math.floor(diff / 36e5);  diff -= h * 36e5;
+    const m = Math.floor(diff / 6e4);   diff -= m * 6e4;
+    const s = Math.floor(diff / 1e3);
+    $('d').textContent = d; $('h').textContent = pad(h);
+    $('m').textContent = pad(m); $('s').textContent = pad(s);
+  };
+  const timer = setInterval(tick, 1000);
+  tick();
+}
+</script>
+</body>
+</html>
