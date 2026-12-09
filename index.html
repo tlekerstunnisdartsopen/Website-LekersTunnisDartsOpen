@@ -21,6 +21,14 @@ const CONFIG = {
   // Link naar je Google Form. Laat leeg ("") zolang het formulier er nog niet is.
   // Tip: gebruik de link die eindigt op /viewform
   formulier: "https://docs.google.com/forms/d/e/1FAIpQLSdKIkD46AzDaDw3YDicldWCPXVyNuC6IuorD8aTkXfjUEYD4Q/viewform",
+  // Codes van de vragen in het Google Form (uit de 'vooraf ingevulde link').
+  // Voeg je vragen toe of verwijder je ze in Google, haal deze codes dan opnieuw op.
+  velden: {
+    naam:      "entry.2005620554",  // Voor- en achternaam
+    dartnaam:  "entry.1065046570",  // Dartnaam
+    opkomst:   "entry.1169506283",  // Opkomstnummer
+    telefoon:  "entry.1166974658"   // Telefoonnummer
+  },
   // Logo: zet je logobestand naast deze pagina en vul de naam in, bijv. "logo.png".
   // Leeg laten = tijdelijk dartbord-icoon.
   logo: "Logo-LTDO-Wit.png"
@@ -243,12 +251,51 @@ h2{font:400 clamp(34px,5vw,48px)/1.05 "Bebas Neue",sans-serif;letter-spacing:.02
 .soon{padding:30px 10px}
 .soon p{color:var(--muted);margin:6px 0 0}
 .alt{display:inline-block;margin-top:14px;color:var(--c3);font-weight:500}
+.sf{display:grid;gap:18px;text-align:left;max-width:760px;margin:0 auto}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.fld{display:grid;gap:7px;align-content:start;font-weight:500;font-size:15px}
+.formbox [hidden]{display:none!important}
+.fld input{font:16px Inter,sans-serif;color:var(--ink);background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-height:50px;transition:border-color .2s,box-shadow .2s}
+.fld input::placeholder{color:#6f7484}
+.fld input:focus{outline:0;border-color:var(--c1);box-shadow:0 0 0 4px color-mix(in srgb,var(--c1) 25%,transparent)}
+.fld input.bad{border-color:#ff6b6b}
+.fld small{color:var(--muted);font-weight:400;font-size:13px}
+.ferr{color:#ff8a8a;margin:0;min-height:1em;font-size:15px}
+.send{border:0;cursor:pointer;font:700 17px Inter,sans-serif;justify-self:center;min-width:220px}
+.send:disabled{opacity:.6;cursor:wait}
+.thanks{padding:30px 10px}
+.thanks h3{margin:12px 0 6px;font-size:24px}.thanks p{color:var(--muted);margin:0}
+.ok{width:64px;height:64px;margin:0 auto;border-radius:50%;display:grid;place-items:center;font-size:30px;font-weight:700;background:linear-gradient(135deg,var(--c1),var(--c2))}
+@media(max-width:600px){.row2{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="signup" id="aanmelden">
   <div class="wrap">
     <h2>Aanmelden</h2>
     <div class="formbox glass" id="formbox">
-      <div class="soon">
+      <form class="sf" id="sf" novalidate>
+        <div class="row2">
+          <label class="fld"><span>Voor- en achternaam *</span>
+            <input name="naam" autocomplete="name" required placeholder="Gian van Veen"></label>
+          <label class="fld"><span>Dartnaam *</span>
+            <input name="dartnaam" required placeholder="The Giant"></label>
+        </div>
+        <div class="row2">
+          <label class="fld"><span>Telefoonnummer *</span>
+            <input name="telefoon" type="tel" autocomplete="tel" inputmode="tel" required placeholder="06 12345678"></label>
+          <label class="fld"><span>Opkomstnummer</span>
+            <input name="opkomst" placeholder="Nummer + artiest">
+            <small>*Alleen van toepassing later in het toernooi.</small></label>
+        </div>
+        <p class="ferr" id="ferr" role="alert"></p>
+        <button class="cta send" id="send" type="submit">Inschrijven</button>
+      </form>
+      <div class="thanks" id="thanks" hidden>
+        <div class="ok">✓</div>
+        <h3>Je bent ingeschreven!</h3>
+        <p>Bedankt, <span id="tname"></span>. We nemen contact met je op zodra de planning bekend is.</p>
+      </div>
+      <a class="alt" id="falt" target="_blank" rel="noopener">Lukt het niet? Schrijf je hier in</a>
+      <div class="soon" hidden>
         <h3 style="margin:0;font-size:22px">Het aanmeldformulier komt eraan</h3>
         <p>Houd deze pagina in de gaten, binnenkort kun je je hier inschrijven.</p>
       </div>
@@ -276,22 +323,48 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:26px 16px 40p
     el.appendChild(img);
   }
 
-  // Google Form
-  if (CONFIG.formulier) {
-    const box = document.getElementById('formbox');
+  // Aanmeldformulier: stuurt antwoorden naar het Google Form
+  const sf = document.getElementById('sf');
+  const falt = document.getElementById('falt');
+  if (!CONFIG.formulier) {
+    sf.hidden = true; falt.hidden = true;
+    document.querySelector('.soon').hidden = false;
+  } else {
     const url = CONFIG.formulier.split('?')[0];
-    box.innerHTML = '';
-    const fr = document.createElement('iframe');
-    fr.src = url + '?embedded=true';
-    fr.title = 'Aanmeldformulier';
-    fr.loading = 'lazy';
-    const a = document.createElement('a');
-    a.className = 'alt';
-    a.href = url;
-    a.target = '_blank';
-    a.rel = 'noopener';
-    a.textContent = 'Formulier niet zichtbaar? Open het hier';
-    box.append(fr, a);
+    falt.href = url;
+    const ferr = document.getElementById('ferr');
+    const send = document.getElementById('send');
+    sf.addEventListener('input', e => e.target.classList.remove('bad'));
+    sf.addEventListener('submit', async e => {
+      e.preventDefault();
+      ferr.textContent = '';
+      const v = n => sf.elements[n].value.trim();
+      let fout = '';
+      for (const n of ['naam', 'dartnaam', 'telefoon']) {
+        if (!v(n)) { sf.elements[n].classList.add('bad'); fout = 'Vul alle verplichte velden in.'; }
+      }
+      if (!fout && v('telefoon').replace(/[^0-9]/g, '').length < 9) {
+        sf.elements.telefoon.classList.add('bad'); fout = 'Controleer je telefoonnummer.';
+      }
+      if (fout) { ferr.textContent = fout; return; }
+
+      const data = new URLSearchParams();
+      data.append(CONFIG.velden.naam, v('naam'));
+      data.append(CONFIG.velden.dartnaam, v('dartnaam'));
+      data.append(CONFIG.velden.opkomst, v('opkomst') || 'Nog niet bekend');
+      data.append(CONFIG.velden.telefoon, v('telefoon'));
+
+      send.disabled = true; send.textContent = 'Bezig met versturen…';
+      try {
+        await fetch(url.replace('/viewform', '/formResponse'), { method: 'POST', mode: 'no-cors', body: data });
+        document.getElementById('tname').textContent = v('naam').split(' ')[0];
+        sf.hidden = true; falt.hidden = true;
+        document.getElementById('thanks').hidden = false;
+      } catch (err) {
+        ferr.textContent = 'Versturen lukte niet. Probeer het opnieuw of gebruik de link hieronder.';
+        send.disabled = false; send.textContent = 'Inschrijven';
+      }
+    });
   }
 
   // Aftelklok
