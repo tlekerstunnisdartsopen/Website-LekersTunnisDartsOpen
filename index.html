@@ -44,6 +44,19 @@
     }
   },
   "image": ["https://www.tlekerstunnisdartsopen.nl/og-image.jpg"],
+  "offers": {
+    "@type": "AggregateOffer",
+    "name": "Inschrijving deelnemer",
+    "lowPrice": "7",
+    "highPrice": "10",
+    "priceCurrency": "EUR",
+    "availability": "https://schema.org/InStock",
+    "url": "https://www.tlekerstunnisdartsopen.nl/#aanmelden"
+  },
+  "performer": {
+    "@type": "PerformingGroup",
+    "name": "Deelnemende darters van 't Lekers Tunnis Darts Open"
+  },
   "url": "https://www.tlekerstunnisdartsopen.nl/",
   "organizer": {
     "@type": "Organization",
@@ -58,39 +71,26 @@
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
 
 <script>
-/* =========================================================
-   INSTELLINGEN: hier pas je het meeste aan
-   ========================================================= */
 const CONFIG = {
-  // Start van het toernooi (jaar-maand-dagTuur:minuut). De klok telt hier naartoe.
   start: "2027-02-26T19:00",
-  // Einde van het toernooi (daarna toont de klok een bedankje).
   einde: "2027-02-27T23:59",
-  // Link naar je Google Form. Laat leeg ("") zolang het formulier er nog niet is.
-  // Tip: gebruik de link die eindigt op /viewform
   formulier: "https://docs.google.com/forms/d/e/1FAIpQLSdKIkD46AzDaDw3YDicldWCPXVyNuC6IuorD8aTkXfjUEYD4Q/viewform",
-  // Codes van de vragen in het Google Form (uit de 'vooraf ingevulde link').
-  // Voeg je vragen toe of verwijder je ze in Google, haal deze codes dan opnieuw op.
   velden: {
-    naam:      "entry.2005620554",  // Voor- en achternaam
-    dartnaam:  "entry.1065046570",  // Dartnaam
-    opkomst:   "entry.1169506283",  // Opkomstnummer
-    telefoon:  "entry.1166974658"   // Telefoonnummer
+    naam:      "entry.2005620554",
+    dartnaam:  "entry.1065046570",
+    opkomst:   "entry.1169506283",
+    telefoon:  "entry.1166974658"
   },
-  // Logo: zet je logobestand naast deze pagina en vul de naam in, bijv. "logo.png".
-  // Leeg laten = tijdelijk dartbord-icoon.
   logo: "Logo-LTDO-Wit.png"
 };
-// meteen ruimte voor het logo vrijhouden, zodat de pagina niet verspringt
 if (CONFIG.logo) document.documentElement.classList.add('has-logo');
 </script>
 
 <style>
-/* ---- KLEUREN ---- */
 :root{
-  --c1:#37c48e;   /* hoofdkleur (turquoise) */
-  --c2:#424242;   /* tweede kleur (grijs/zwart) */
-  --c3:#ffffff;   /* accent (wit) */
+  --c1:#37c48e;
+  --c2:#424242;
+  --c3:#ffffff;
   --bg:#07080d;
   --ink:#f4f5f8;
   --muted:#a6abbd;
@@ -109,7 +109,6 @@ h2{font:400 clamp(34px,5vw,48px)/1.05 "Bebas Neue",sans-serif;letter-spacing:.02
 </head>
 <body>
 
-<!-- ACHTERGROND: kleurvlekken + dartbord-ringen -->
 <style>
 .bgfx{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
 .blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55}
@@ -191,7 +190,6 @@ h2{font:400 clamp(34px,5vw,48px)/1.05 "Bebas Neue",sans-serif;letter-spacing:.02
   </svg>
 </div>
 
-<!-- HERO MET AFTELKLOK -->
 <style>
 .hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px max(5vw,16px) 64px;gap:22px}
 .logo{width:clamp(90px,14vw,130px);aspect-ratio:1;display:grid;place-items:center;border-radius:50%;padding:10px}
@@ -256,7 +254,6 @@ h2{font:400 clamp(34px,5vw,48px)/1.05 "Bebas Neue",sans-serif;letter-spacing:.02
   <a class="cta" href="#aanmelden">Meld je aan</a>
 </header>
 
-<!-- INFO -->
 <style>
 .info{padding:clamp(40px,6vw,80px) 0}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
@@ -294,7 +291,6 @@ h2{font:400 clamp(34px,5vw,48px)/1.05 "Bebas Neue",sans-serif;letter-spacing:.02
   </div>
 </section>
 
-<!-- AANMELDFORMULIER -->
 <style>
 .signup{padding:0 0 clamp(50px,7vw,90px)}
 .formbox{padding:clamp(18px,3vw,32px);text-align:center}
@@ -356,7 +352,6 @@ h2{font:400 clamp(34px,5vw,48px)/1.05 "Bebas Neue",sans-serif;letter-spacing:.02
   </div>
 </section>
 
-<!-- FOOTER -->
 <style>
 footer{text-align:center;color:var(--muted);font-size:14px;padding:26px 16px 40px;border-top:1px solid var(--line)}
 .insta{display:inline-flex;align-items:center;gap:10px;margin-bottom:16px;padding:12px 22px;border-radius:999px;color:var(--ink);text-decoration:none;font-size:16px;background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.03));border:1px solid var(--line);transition:border-color .2s}
@@ -380,24 +375,21 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:26px 16px 40p
 
 <script>
 {
-  // Logo
   if (CONFIG.logo) {
     const el = document.getElementById('logo');
     el.innerHTML = '';
     el.classList.add('has-img');
-    document.querySelector('.title').classList.add('sr'); // naam staat al in het logo
+    document.querySelector('.title').classList.add('sr');
     const img = new Image();
     img.src = CONFIG.logo;
     img.alt = "Logo 'T Lekers Tunnis Darts Open";
     el.appendChild(img);
-    // lichtflits die over het logo glijdt
     const shine = document.createElement('div');
     shine.className = 'logo-shine';
     shine.style.webkitMaskImage = shine.style.maskImage = 'url("' + CONFIG.logo + '")';
     el.appendChild(shine);
   }
 
-  // Aanmeldformulier: stuurt antwoorden naar het Google Form
   const sf = document.getElementById('sf');
   const falt = document.getElementById('falt');
   if (!CONFIG.formulier) {
@@ -441,7 +433,6 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:26px 16px 40p
     });
   }
 
-  // Aftelklok
   const start = new Date(CONFIG.start).getTime();
   const einde = new Date(CONFIG.einde).getTime();
   const $ = id => document.getElementById(id);
