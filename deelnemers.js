@@ -1,9 +1,10 @@
 const DEELNEMERS = [
-  { dartnaam: "VOORBEELD The Giant", vorige: "Kampioen besloten editie" },
-  { dartnaam: "VOORBEELD Mattador", vorige: "Finalist besloten editie" },
-  { dartnaam: "VOORBEELD The Flying Dutchman", vorige: "Halve finale besloten editie" },
-  { dartnaam: "VOORBEELD Bullseye Bert", vorige: "" },
-  { dartnaam: "VOORBEELD Triple Twenty", vorige: "Deelnemer besloten editie" },
-  { dartnaam: "VOORBEELD De Lekkere Pijl", vorige: "" }
+  { dartnaam: "The Mattador", vorige: "Deelnemer besloten editie" },
+  { dartnaam: "Tjommie Arrow", vorige: "Halve finale besloten editie" },
+  { dartnaam: "The Vinfish", vorige: "Winnaar besloten editie" },
+  { dartnaam: "The Little Dick", vorige: "Runner-Up besloten editie" },
+  { dartnaam: "My Name", vorige: "Deelnemer besloten editie" },
+  { dartnaam: "The Mullet", vorige: "Deelnemer besloten editie" },
+  { dartnaam: "De Vloetgolf", vorige: "Kwartfinale besloten editie" }
 ];
 const MAX_PLEKKEN = 0;
