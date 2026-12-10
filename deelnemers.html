@@ -98,9 +98,9 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:26px 16px 40p
 
   const n = DEELNEMERS.length;
   const kaarten = DEELNEMERS.map((d, i) => {
-    const kampioen = /kampioen|winnaar/i.test(d.vorige || '');
+    const winnaar = /winnaar|winnaar/i.test(d.vorige || '');
     const badge = d.vorige
-      ? '<span class="badge' + (kampioen ? ' gold' : '') + '">' + (kampioen ? beker : pijl) + esc(d.vorige) + '</span>'
+      ? '<span class="badge' + (winnaar ? ' gold' : '') + '">' + (winnaar ? beker : pijl) + esc(d.vorige) + '</span>'
       : '<span class="new">Nieuw op de oche</span>';
     return '<li class="card" style="animation-delay:' + (i * 70) + 'ms"><span class="nr">#' + String(i + 1).padStart(2, '0') + '</span><span class="name">' + esc(d.dartnaam) + '</span>' + badge + '</li>';
   });
