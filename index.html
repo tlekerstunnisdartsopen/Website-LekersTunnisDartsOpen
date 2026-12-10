@@ -426,13 +426,16 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:26px 16px 40p
       data.append(CONFIG.velden.opkomst, v('opkomst') || 'Nog niet bekend');
       data.append(CONFIG.velden.telefoon, v('telefoon'));
 
+      const tel = (path, title) => { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path, title, event: true }); } catch (e) {} };
       send.disabled = true; send.textContent = 'Bezig met versturen…';
       try {
         await fetch(url.replace('/viewform', '/formResponse'), { method: 'POST', mode: 'no-cors', body: data });
         document.getElementById('tname').textContent = v('naam').split(' ')[0];
         sf.hidden = true; falt.hidden = true;
         document.getElementById('thanks').hidden = false;
+        tel('inschrijving-verstuurd', 'Inschrijving verstuurd');
       } catch (err) {
+        tel('inschrijving-mislukt', 'Inschrijving mislukt');
         ferr.textContent = 'Versturen lukte niet. Probeer het opnieuw of gebruik de link hieronder.';
         send.disabled = false; send.textContent = 'Inschrijven';
       }
