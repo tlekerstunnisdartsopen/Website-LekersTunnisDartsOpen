@@ -40,7 +40,12 @@ h1{font:400 clamp(56px,10vw,110px)/.9 "Bebas Neue",sans-serif;letter-spacing:.01
 .nr{font:400 22px/1 "Bebas Neue",sans-serif;letter-spacing:.08em;color:var(--muted)}
 .name{font:400 clamp(34px,4vw,42px)/.95 "Bebas Neue",sans-serif;letter-spacing:.01em;overflow-wrap:anywhere}
 .badge{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;color:var(--c1);border:1px solid color-mix(in srgb,var(--c1) 55%,transparent);background:color-mix(in srgb,var(--c1) 10%,transparent)}
-.badge.gold{color:var(--bg);background:var(--c1);border-color:var(--c1);box-shadow:0 0 24px color-mix(in srgb,var(--c1) 45%,transparent)}
+.badge.win{color:var(--bg);background:var(--c1);border-color:var(--c1);box-shadow:0 0 24px color-mix(in srgb,var(--c1) 45%,transparent)}
+.badge.runner{color:#fff;background:color-mix(in srgb,var(--c1) 55%,#000);border-color:color-mix(in srgb,var(--c1) 75%,#000);box-shadow:0 0 18px color-mix(in srgb,var(--c1) 22%,transparent)}
+.badge.semi{color:color-mix(in srgb,var(--c1) 55%,#fff);background:color-mix(in srgb,var(--c1) 22%,transparent);border-color:color-mix(in srgb,var(--c1) 75%,transparent)}
+.badge.deel{background:transparent;border-color:color-mix(in srgb,var(--c1) 30%,transparent);font-weight:600}
+.card.win{border-color:color-mix(in srgb,var(--c1) 75%,transparent);box-shadow:0 0 36px color-mix(in srgb,var(--c1) 18%,transparent)}
+.card.runner{border-color:color-mix(in srgb,var(--c1) 45%,transparent)}
 .badge svg{flex:none}
 .new{margin-top:auto;font-size:13px;color:var(--muted)}
 .cta{border-style:dashed;border-color:color-mix(in srgb,var(--c1) 55%,transparent);text-decoration:none;color:var(--ink);justify-content:center;align-items:flex-start}
@@ -94,15 +99,18 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:26px 16px 40p
   const lijst = document.getElementById('lijst');
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const beker = '<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>';
+  const medaille = '<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3l3 6M17 3l-3 6"/><circle cx="12" cy="15" r="6"/></svg>';
   const pijl = '<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/></svg>';
 
   const n = DEELNEMERS.length;
   const kaarten = DEELNEMERS.map((d, i) => {
-    const winnaar = /winnaar|winnaar/i.test(d.vorige || '');
-    const badge = d.vorige
-      ? '<span class="badge' + (winnaar ? ' gold' : '') + '">' + (winnaar ? beker : pijl) + esc(d.vorige) + '</span>'
+    const v = d.vorige || '';
+    const niveau = !v ? '' : /kampioen|winnaar/i.test(v) ? 'win' : /halve/i.test(v) ? 'semi' : /runner|finalist|tweede/i.test(v) ? 'runner' : /kwart/i.test(v) ? 'kwart' : 'deel';
+    const icoon = niveau === 'win' ? beker : niveau === 'runner' ? medaille : pijl;
+    const badge = v
+      ? '<span class="badge ' + niveau + '">' + icoon + esc(v) + '</span>'
       : '<span class="new">Nieuw op de oche</span>';
-    return '<li class="card" style="animation-delay:' + (i * 70) + 'ms"><span class="nr">#' + String(i + 1).padStart(2, '0') + '</span><span class="name">' + esc(d.dartnaam) + '</span>' + badge + '</li>';
+    return '<li class="card ' + niveau + '" style="animation-delay:' + (i * 70) + 'ms"><span class="nr">#' + String(i + 1).padStart(2, '0') + '</span><span class="name">' + esc(d.dartnaam) + '</span>' + badge + '</li>';
   });
 
   const vol = MAX_PLEKKEN > 0 && n >= MAX_PLEKKEN;
