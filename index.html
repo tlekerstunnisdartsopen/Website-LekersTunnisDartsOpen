@@ -48,6 +48,7 @@
     "@type": "Offer",
     "name": "Inschrijving deelnemer",
     "price": "10",
+    "validFrom": "2026-12-11T00:00:00+01:00",
     "priceCurrency": "EUR",
     "availability": "https://schema.org/InStock",
     "url": "https://www.tlekerstunnisdartsopen.nl/#aanmelden"
@@ -107,6 +108,51 @@ h2{font:400 clamp(34px,5vw,48px)/1.05 "Bebas Neue",sans-serif;letter-spacing:.02
 </style>
 </head>
 <body>
+
+<style>
+.menu{position:fixed;top:max(16px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right));z-index:50}
+.mbtn{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--ink);padding:0}
+.mbtn span,.mbtn span::before,.mbtn span::after{display:block;width:20px;height:2px;border-radius:2px;background:currentColor;position:relative;transition:transform .2s,background .2s}
+.mbtn span::before,.mbtn span::after{content:"";position:absolute;left:0}
+.mbtn span::before{top:-6px}.mbtn span::after{top:6px}
+.menu.open .mbtn span{background:transparent}
+.menu.open .mbtn span::before{transform:translateY(6px) rotate(45deg)}
+.menu.open .mbtn span::after{transform:translateY(-6px) rotate(-45deg)}
+.mbtn:focus-visible,.mnav a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.mnav{position:absolute;top:60px;right:0;min-width:230px;padding:8px;display:grid;gap:2px;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s,transform .2s,visibility .2s;background:rgba(14,16,22,.85)}
+.menu.open .mnav{opacity:1;visibility:visible;transform:none}
+.mnav a{display:block;padding:12px 16px;border-radius:14px;color:var(--ink);text-decoration:none;font-weight:600}
+.mnav a:hover{background:rgba(255,255,255,.08);color:var(--c1)}
+.mnav a.hl{background:var(--c1);color:var(--bg);margin-top:6px;text-align:center}
+@media (max-width:640px){
+  .menu{top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right))}
+  .mbtn{width:38px;height:38px}
+  .mbtn span,.mbtn span::before,.mbtn span::after{width:16px}
+  .mbtn span::before{top:-5px}.mbtn span::after{top:5px}
+  .menu.open .mbtn span::before{transform:translateY(5px) rotate(45deg)}
+  .menu.open .mbtn span::after{transform:translateY(-5px) rotate(-45deg)}
+  .mnav{top:48px}
+}
+</style>
+<nav class="menu" id="menu" aria-label="Menu">
+  <button class="mbtn glass" id="mbtn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Menu openen"><span></span></button>
+  <div class="mnav glass" id="mnav">
+    <a href="speluitleg.html">Speluitleg</a>
+    <a href="deelnemers.html">Deelnemers</a>
+    <a href="faq.html">Veelgestelde vragen</a>
+    <a class="hl" href="#aanmelden">Inschrijven</a>
+  </div>
+</nav>
+<script>
+{
+  const m = document.getElementById('menu'), b = document.getElementById('mbtn');
+  const zet = open => { m.classList.toggle('open', open); b.setAttribute('aria-expanded', open); b.setAttribute('aria-label', open ? 'Menu sluiten' : 'Menu openen'); };
+  b.addEventListener('click', e => { e.stopPropagation(); zet(!m.classList.contains('open')); });
+  m.querySelectorAll('.mnav a').forEach(a => a.addEventListener('click', () => zet(false)));
+  document.addEventListener('click', e => { if (!m.contains(e.target)) zet(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && m.classList.contains('open')) { zet(false); b.focus(); } });
+}
+</script>
 
 <style>
 .bgfx{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
@@ -375,7 +421,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:26px 16px 40p
     Volg ons op Instagram <b>@tlekerstunnisdartsopen</b>
   </a>
   <div>'T Lekers Tunnis Darts Open · 'T Dorpshuus Ledeacker · 2027</div>
-  <div class="contact">Contact: <a href="mailto:tlekerstunnisdartsopen@gmail.com">tlekerstunnisdartsopen@gmail.com</a> · <a href="tel:+31657405465">+31 6 57405465</a> · <a href="deelnemers.html">Deelnemers</a> · <a href="faq.html">Veelgestelde vragen</a> · <a href="privacy.html">Privacyverklaring</a></div>
+  <div class="contact">Contact: <a href="mailto:tlekerstunnisdartsopen@gmail.com">tlekerstunnisdartsopen@gmail.com</a> · <a href="tel:+31657405465">+31 6 57405465</a> · <a href="deelnemers.html">Deelnemers</a> · <a href="speluitleg.html">Speluitleg</a> · <a href="faq.html">Veelgestelde vragen</a> · <a href="privacy.html">Privacyverklaring</a></div>
 </footer>
 
 <script>
