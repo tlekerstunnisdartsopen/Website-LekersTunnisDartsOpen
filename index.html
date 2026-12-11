@@ -139,6 +139,7 @@ h2{font:400 clamp(34px,5vw,48px)/1.05 "Bebas Neue",sans-serif;letter-spacing:.02
   <div class="mnav glass" id="mnav">
     <a href="speluitleg.html">Speluitleg</a>
     <a href="deelnemers.html">Deelnemers</a>
+    <a href="erelijst.html">Erelijst</a>
     <a href="faq.html">Veelgestelde vragen</a>
     <a class="hl" href="#aanmelden">Inschrijven</a>
   </div>
@@ -364,6 +365,9 @@ h2{font:400 clamp(34px,5vw,48px)/1.05 "Bebas Neue",sans-serif;letter-spacing:.02
 .send:disabled{opacity:.6;cursor:wait}
 .thanks{padding:30px 10px}
 .thanks h3{margin:12px 0 6px;font-size:24px}.thanks p{color:var(--muted);margin:0}
+.calbtn{display:inline-flex;align-items:center;gap:10px;margin-top:22px;min-height:44px;padding:12px 20px;white-space:nowrap;font-size:15px;border-radius:999px;background:var(--c1);color:var(--bg);font-weight:700;text-decoration:none}
+.calbtn:hover{filter:brightness(1.08)}
+.calalt{display:block;margin-top:12px;font-size:14px;color:var(--muted)}
 .ok{width:64px;height:64px;margin:0 auto;border-radius:50%;display:grid;place-items:center;font-size:30px;font-weight:700;background:linear-gradient(135deg,var(--c1),var(--c2))}
 @media(max-width:600px){.row2{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -395,6 +399,8 @@ h2{font:400 clamp(34px,5vw,48px)/1.05 "Bebas Neue",sans-serif;letter-spacing:.02
         <div class="ok">✓</div>
         <h3>Je bent ingeschreven!</h3>
         <p>Bedankt, <span id="tname"></span>. We nemen contact met je op zodra de planning bekend is.</p>
+        <a class="calbtn" id="calbtn" href="ltdo-2027.ics" download><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18M12 14v4M10 16h4"/></svg>Zet het meteen in je agenda</a>
+        <a class="calalt" id="calalt" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%27T+Lekers+Tunnis+Darts+Open&amp;dates=20270226%2F20270228&amp;location=%27t+Dorpshuus%2C+Stippent+2-A%2C+5846+AC+Ledeacker&amp;details=Vrijdag+kwalificatie%2C+zaterdag+laatste+16+t%2Fm+finale+op+het+podium.+Tijden+volgen.+https%3A%2F%2Fwww.tlekerstunnisdartsopen.nl" target="_blank" rel="noopener">Liever Google Agenda</a>
       </div>
       <a class="alt" id="falt" target="_blank" rel="noopener">Lukt het niet? Schrijf je hier in</a>
       <div class="soon" hidden>
@@ -428,7 +434,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:26px 16px 40p
     Volg ons op Instagram <b>@tlekerstunnisdartsopen</b>
   </a>
   <div>'T Lekers Tunnis Darts Open · 'T Dorpshuus Ledeacker · 2027</div>
-  <div class="contact">Contact: <a href="mailto:tlekerstunnisdartsopen@gmail.com">tlekerstunnisdartsopen@gmail.com</a> · <a href="tel:+31657405465">+31 6 57405465</a> · <a href="deelnemers.html">Deelnemers</a> · <a href="speluitleg.html">Speluitleg</a> · <a href="faq.html">Veelgestelde vragen</a> · <a href="privacy.html">Privacyverklaring</a></div>
+  <div class="contact">Contact: <a href="mailto:tlekerstunnisdartsopen@gmail.com">tlekerstunnisdartsopen@gmail.com</a> · <a href="tel:+31657405465">+31 6 57405465</a> · <a href="deelnemers.html">Deelnemers</a> · <a href="speluitleg.html">Speluitleg</a> · <a href="erelijst.html">Erelijst</a> · <a href="faq.html">Veelgestelde vragen</a> · <a href="privacy.html">Privacyverklaring</a></div>
 </footer>
 
 <script>
@@ -527,6 +533,15 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:26px 16px 40p
     const b = document.getElementById('dn-aantal');
     b.textContent = DEELNEMERS.length;
     b.hidden = false;
+  }
+}
+</script>
+<script>
+{
+  if (/android/i.test(navigator.userAgent)) {
+    const b = document.getElementById('calbtn'), a = document.getElementById('calalt');
+    b.href = a.href; b.removeAttribute('download'); b.target = '_blank'; b.rel = 'noopener';
+    a.href = 'ltdo-2027.ics'; a.setAttribute('download', ''); a.removeAttribute('target'); a.textContent = 'Andere agenda (bestand)';
   }
 }
 </script>
