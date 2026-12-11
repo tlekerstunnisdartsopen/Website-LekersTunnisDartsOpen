@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//tlekerstunnisdartsopen.nl//LTDO 2027//NL
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:ltdo-2027@tlekerstunnisdartsopen.nl
+DTSTAMP:20261211T120000Z
+DTSTART;VALUE=DATE:20270226
+DTEND;VALUE=DATE:20270228
+SUMMARY:'T Lekers Tunnis Darts Open
+LOCATION:'t Dorpshuus\, Stippent 2-A\, 5846 AC Ledeacker
+DESCRIPTION:Vrijdag kwalificatie\, zaterdag laatste 16 t/m finale op het podium. Tijden volgen. https://www.tlekerstunnisdartsopen.nl
+URL:https://www.tlekerstunnisdartsopen.nl
+END:VEVENT
+END:VCALENDAR
