@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zo werkt het toernooi | 'T Lekers Tunnis Darts Open</title>
+<meta name="description" content="Speluitleg van 'T Lekers Tunnis Darts Open: één grote ranglijst, 6 wedstrijden van één leg 501, de tussenronde op vrijdag en de laatste 16 op zaterdag.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--c1:#37c48e;--c2:#424242;--bg:#07080d;--ink:#f4f5f8;--muted:#a6abbd;--line:rgba(255,255,255,.14);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif;overflow-x:clip;
+  background-image:radial-gradient(60vmax 60vmax at -10% -20%,rgba(55,196,142,.28),transparent 60%),radial-gradient(55vmax 55vmax at 110% 110%,rgba(66,66,66,.55),transparent 60%);background-attachment:fixed}
+.wrap{max-width:860px;margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,16px)}
+.back{display:inline-flex;align-items:center;gap:8px;color:var(--c1);font-weight:600;text-decoration:none;margin-bottom:24px}
+.back:hover{text-decoration:underline}
+h1{font:400 clamp(40px,7vw,60px)/1 "Bebas Neue",sans-serif;letter-spacing:.02em;margin:0 0 10px}
+h2{font:400 clamp(28px,4.5vw,38px)/1.05 "Bebas Neue",sans-serif;letter-spacing:.02em;margin:0 0 12px;color:#fff}
+h3{font-size:16px;margin:0 0 6px;color:#fff}
+p,li{color:#d7dae3}
+p{margin:0 0 12px}
+a{color:var(--c1)}
+a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.lead{font-size:18px;color:#e6e8ee;max-width:640px}
+.glass{background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.03));border:1px solid var(--line);border-radius:22px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.sec{padding:clamp(22px,4vw,36px);margin-top:20px}
+.sec>p:last-child{margin-bottom:0}
+.step{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--c1);margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 6px}
+.chip{display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px}
+.chip b{font:400 26px/1 "Bebas Neue",sans-serif;color:var(--c1);letter-spacing:.02em}
+.chip span{font-size:14px;color:#d7dae3}
+.note{display:flex;gap:12px;align-items:flex-start;padding:16px 18px;border-radius:16px;margin-top:20px;border:1px solid color-mix(in srgb,var(--c1) 40%,transparent);background:color-mix(in srgb,var(--c1) 8%,transparent)}
+.note svg{flex:none;color:var(--c1);margin-top:2px}
+.note p{margin:0;font-size:15px}
+
+.flow{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.day{border-radius:18px;padding:18px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.day .lbl{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.day ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.day li{display:flex;align-items:center;gap:12px;margin:0;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.05);color:#fff;font-weight:600;font-size:15px}
+.day li small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.day li i{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:700;color:var(--bg);background:var(--c1)}
+.day.sat li i{background:#fff}
+
+.rounds{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:18px 0 16px}
+.rnd{border-radius:14px;padding:12px 6px;text-align:center;border:1px solid var(--line);background:rgba(255,255,255,.04)}
+.rnd b{display:block;font:400 28px/1 "Bebas Neue",sans-serif;color:var(--c1)}
+.rnd span{font-size:12px;color:var(--muted)}
+.rnd em{display:block;font-style:normal;font-size:13px;color:#fff;margin-top:6px;font-weight:600}
+.boards{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin:14px 0 6px}
+.board{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;color:#fff;
+  background:radial-gradient(circle,#fff 0 8%,var(--c1) 9% 17%,#1b1d24 18% 38%,var(--c1) 39% 44%,#1b1d24 45% 66%,var(--c1) 67% 72%,#2a2d35 73% 100%);box-shadow:0 0 0 1px var(--line)}
+.board span{background:rgba(7,8,13,.8);border-radius:6px;padding:0 5px;font-size:12px}
+.board.free{box-shadow:0 0 0 3px var(--c1),0 0 24px color-mix(in srgb,var(--c1) 50%,transparent)}
+.cap{font-size:13px;color:var(--muted);margin:6px 0 0}
+
+.tb{list-style:none;margin:16px 0;padding:0;display:grid;gap:10px;counter-reset:t}
+.tb li{display:flex;gap:14px;align-items:center;margin:0;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.tb li::before{counter-increment:t;content:counter(t);flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:var(--bg);background:var(--c1)}
+.tb li b{color:#fff}
+.tb li span{display:block;font-size:14px;color:var(--muted)}
+
+.grid{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:18px 0 10px}
+.pos{aspect-ratio:1;border-radius:10px;display:grid;place-items:center;font:400 clamp(16px,3vw,22px)/1 "Bebas Neue",sans-serif;letter-spacing:.02em}
+.z1{background:var(--c1);color:var(--bg)}
+.z2{background:color-mix(in srgb,var(--c1) 28%,transparent);color:#fff;border:1px solid color-mix(in srgb,var(--c1) 55%,transparent)}
+.z3{background:rgba(255,255,255,.05);color:var(--muted);border:1px solid var(--line)}
+.fade{opacity:.45}
+.more{grid-column:1/-1;text-align:center;font-size:13px;color:var(--muted);padding:4px 0}
+.legend{display:grid;gap:10px;margin-top:16px}
+.lg{display:flex;gap:12px;align-items:flex-start}
+.lg i{flex:none;width:18px;height:18px;border-radius:5px;margin-top:4px}
+.lg p{margin:0}
+.lg b{color:#fff}
+
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0 12px}
+.pair{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.pl{display:flex;align-items:center;gap:8px;font-weight:600;color:#fff}
+.pl.lo{color:var(--muted);font-weight:500}
+.seed{display:grid;place-items:center;min-width:34px;height:34px;padding:0 6px;border-radius:10px;font:400 20px/1 "Bebas Neue",sans-serif;background:color-mix(in srgb,var(--c1) 28%,transparent);border:1px solid color-mix(in srgb,var(--c1) 55%,transparent);color:#fff}
+.seed.top{background:var(--c1);color:var(--bg);border-color:var(--c1)}
+.seed.w{min-width:auto;padding:0 10px;font:600 12px/1 Inter,sans-serif;background:rgba(255,255,255,.06);border-color:var(--line);color:#d7dae3}
+.vs{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.08em}
+.first{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:var(--c1);text-transform:uppercase;letter-spacing:.06em}
+
+.ko{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:16px}
+.ko span{padding:8px 14px;border-radius:999px;font-size:14px;font-weight:600;background:rgba(255,255,255,.06);border:1px solid var(--line);color:#fff}
+.ko span:last-child{background:var(--c1);color:var(--bg);border-color:var(--c1)}
+.ko svg{color:var(--muted)}
+
+table{width:100%;border-collapse:collapse;margin:14px 0 12px;font-size:15px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line)}
+th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+td{color:#d7dae3}
+td:last-child{color:#fff;font-weight:700}
+.tw{overflow-x:auto}
+
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:12px 22px;border-radius:999px;font-weight:700;text-decoration:none}
+.btn.p{background:var(--c1);color:var(--bg)}
+.btn.s{color:var(--ink);border:1px solid var(--line);background:rgba(255,255,255,.05)}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:8px 16px 40px}
+
+@media (max-width:640px){
+  .flow,.pairs{grid-template-columns:1fr}
+  .rounds{grid-template-columns:repeat(3,1fr)}
+  .boards{grid-template-columns:repeat(4,1fr)}
+  .grid{gap:4px}
+  .pos{border-radius:7px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./">← Terug naar de website</a>
+  <h1>Zo werkt het toernooi</h1>
+  <p class="lead">Geen poules, maar één ranglijst met alle deelnemers, zoals in de Champions League. Op vrijdag worden de ranglijst en de tussenronde gespeeld, op zaterdag de laatste 16 op het podium.</p>
+
+  <div class="note">
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v5M12 16h.01"/></svg>
+    <p>Het aantal deelnemers is nog niet bekend. Deze opzet is daarom onder voorbehoud.</p>
+  </div>
+
+  <section class="sec glass">
+    <div class="step">Het overzicht</div>
+    <h2>Twee dagen, één toernooi</h2>
+    <div class="flow">
+      <div class="day">
+        <div class="lbl">Vrijdag 26 februari</div>
+        <ol>
+          <li><div>De ranglijst<small>6 wedstrijden van één leg</small></div></li>
+          <li><div>De tussenronde<small>plek 9 t/m 24, first to 2 legs</small></div></li>
+        </ol>
+      </div>
+      <div class="day sat">
+        <div class="lbl">Zaterdag 27 februari</div>
+        <ol>
+          <li><div>Laatste 16</div></li>
+          <li><div>Kwartfinale</div></li>
+          <li><div>Halve finale</div></li>
+          <li><div>Finale</div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec glass">
+    <div class="step">Vrijdag</div>
+    <h2>Eén grote ranglijst</h2>
+    <p>Bij 't Lekers Tunnis Darts Open zit niemand in een poule. Alle deelnemers staan in één grote ranglijst. Iedereen speelt 6 wedstrijden tegen willekeurig gelote tegenstanders, en elke wedstrijd is één leg 501. Wie begint, bepaal je door te bullen.</p>
+    <div class="rounds" aria-label="Zes wedstrijden">
+      <div class="rnd"><span>Wedstrijd</span><b>1</b><em>1 leg</em></div>
+      <div class="rnd"><span>Wedstrijd</span><b>2</b><em>1 leg</em></div>
+      <div class="rnd"><span>Wedstrijd</span><b>3</b><em>1 leg</em></div>
+      <div class="rnd"><span>Wedstrijd</span><b>4</b><em>1 leg</em></div>
+      <div class="rnd"><span>Wedstrijd</span><b>5</b><em>1 leg</em></div>
+      <div class="rnd"><span>Wedstrijd</span><b>6</b><em>1 leg</em></div>
+    </div>
+    <p>Het schema met al je 6 wedstrijden wordt vooraf geloot.</p>
+    <h3>Klaar? Door naar het eerste vrije bord</h3>
+    <p>Je hoeft niet te wachten tot een hele ronde klaar is. Wel gaan de wedstrijden van de lopende ronde altijd voor. Zijn die allemaal begonnen, dan meld je je na je wedstrijd voor je volgende wedstrijd op het eerste vrije bord.</p>
+  </section>
+
+  <section class="sec glass">
+    <div class="step">Vrijdag</div>
+    <h2>Hoe de stand wordt opgemaakt</h2>
+    <p>Na 6 wedstrijden wordt de ranglijst opgemaakt op <b>aantal overwinningen</b>. Bij een gelijk aantal overwinningen beslist:</p>
+    <ol class="tb">
+      <li><div><b>Gemiddelde (3-dart average)</b><span>Over al je legs.</span></div></li>
+      <li><div><b>Een beslissende leg</b><span>Bij een gelijk gemiddelde. Er wordt gebuld om wie begint.</span></div></li>
+    </ol>
+  </section>
+
+  <section class="sec glass">
+    <div class="step">Vrijdag</div>
+    <h2>Wie gaat door?</h2>
+    <div class="grid" aria-hidden="true">
+      <div class="pos z1">1</div><div class="pos z1">2</div><div class="pos z1">3</div><div class="pos z1">4</div><div class="pos z1">5</div><div class="pos z1">6</div><div class="pos z1">7</div><div class="pos z1">8</div>
+      <div class="pos z2">9</div><div class="pos z2">10</div><div class="pos z2">11</div><div class="pos z2">12</div><div class="pos z2">13</div><div class="pos z2">14</div><div class="pos z2">15</div><div class="pos z2">16</div>
+      <div class="pos z2">17</div><div class="pos z2">18</div><div class="pos z2">19</div><div class="pos z2">20</div><div class="pos z2">21</div><div class="pos z2">22</div><div class="pos z2">23</div><div class="pos z2">24</div>
+      <div class="pos z3">25</div><div class="pos z3">26</div><div class="pos z3">27</div><div class="pos z3">28</div><div class="pos z3">29</div><div class="pos z3">30</div><div class="pos z3">31</div><div class="pos z3">32</div>
+      <div class="pos z3 fade">33</div><div class="pos z3 fade">34</div><div class="pos z3 fade">35</div><div class="pos z3 fade">36</div><div class="pos z3 fade">37</div><div class="pos z3 fade">38</div><div class="pos z3 fade">39</div><div class="pos z3 fade">40</div>
+      <div class="more">… en zo verder, afhankelijk van het aantal deelnemers</div>
+    </div>
+    <div class="legend">
+      <div class="lg"><i class="z1"></i><p><b>Plek 1 t/m 8: direct door naar de laatste 16.</b></p></div>
+      <div class="lg"><i class="z2"></i><p><b>Plek 9 t/m 24: door naar de tussenronde.</b></p></div>
+      <div class="lg"><i class="z3"></i><p><b>Plek 25 en lager: uitgeschakeld.</b></p></div>
+    </div>
+    <p style="margin-top:16px">Hoe hoger je in de ranglijst eindigt, hoe groter je voordeel. De top 8 slaat de tussenronde over. In de tussenronde en de laatste 16 speelt een hoger geklasseerde speler tegen een lager geklasseerde tegenstander, en in de tussenronde begint de hoogst geklasseerde speler.</p>
+  </section>
+
+  <section class="sec glass">
+    <div class="step">Vrijdag</div>
+    <h2>De tussenronde</h2>
+    <p>De nummers 9 t/m 24 spelen dezelfde avond een knock-outwedstrijd om de laatste 8 plekken, over <b>first to 2 legs</b>. De koppels liggen vast op basis van de ranglijst.</p>
+    <div class="pairs" id="tussen"></div>
+    <p>Er wordt niet gebuld: <b>de hoogst geklasseerde speler begint.</b></p>
+  </section>
+
+  <section class="sec glass">
+    <div class="step">Zaterdag</div>
+    <h2>De laatste 16</h2>
+    <p>De laatste 16 wordt op zaterdag op het podium gespeeld. De nummers 1 t/m 8 spelen tegen de winnaars van de tussenronde:</p>
+    <div class="pairs" id="last16"></div>
+    <p>Daarna is het knock-out tot en met de finale. Het aantal legs per ronde maken we later bekend.</p>
+    <div class="ko" aria-label="Knock-out tot en met de finale">
+      <span>Laatste 16</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+      <span>Kwartfinale</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+      <span>Halve finale</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+      <span>Finale</span>
+    </div>
+  </section>
+
+  <div class="cta">
+    <a class="btn p" href="./#aanmelden">Direct inschrijven →</a>
+    <a class="btn s" href="faq.html">Veelgestelde vragen</a>
+  </div>
+</div>
+<footer>'T Lekers Tunnis Darts Open · 'T Dorpshuus Ledeacker · 2027</footer>
+<script>
+{
+  const pair = (a, b) => `<div class="pair"><div class="pl">${a}</div><span class="vs">VS</span><div class="pl lo">${b}</div></div>`;
+  const first = '<span class="first">begint</span>';
+  let t = '', l = '';
+  for (let i = 0; i < 8; i++) {
+    const hi = 9 + i, lo = 24 - i;
+    t += pair(`<span class="seed">${hi}</span>${first}`, `<span class="seed">${lo}</span>`);
+    l += pair(`<span class="seed top">${i + 1}</span>`, `<span class="seed w">winnaar ${16 - i}-${17 + i}</span>`);
+  }
+  document.getElementById('tussen').innerHTML = t;
+  document.getElementById('last16').innerHTML = l;
+}
+</script>
+<script data-goatcounter="https://ltdo.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
