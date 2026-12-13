@@ -12,6 +12,7 @@ const DEELNEMERS = [
   { dartnaam: "The Oldman", vorige: "" },
   { dartnaam: "The Oldman JR.", vorige: "" },
   { dartnaam: "The Beffer", vorige: "Deelnemer besloten editie" },
-{ dartnaam: "P Senior", vorige: "" }
+{ dartnaam: "P Senior", vorige: "" },
+{ dartnaam: "The Limbo", vorige: "" }
 ];
 const MAX_PLEKKEN = 0;
