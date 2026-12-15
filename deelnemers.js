@@ -1,6 +1,6 @@
 const DEELNEMERS = [
   { dartnaam: "The Big Vinfish", vorige: "Winnaar besloten editie" },
-  { dartnaam: "Hotshot", vorige: "Runner-Up besloten editie" },
+  { dartnaam: "Triple Timco", vorige: "Runner-Up besloten editie" },
   { dartnaam: "Tjommie Arrow", vorige: "Halve finale besloten editie" },
   { dartnaam: "De Vloetgolf", vorige: "Halve finale besloten editie" },
   { dartnaam: "Triple P", vorige: "Kwartfinale besloten editie" },
