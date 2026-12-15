@@ -16,6 +16,7 @@ const DEELNEMERS = [
   { dartnaam: "The Limbo", vorige: "" },
   { dartnaam: "Mister TT", vorige: "" },
   { dartnaam: "The United Strand", vorige: "" },
-  { dartnaam: "The Red Bull", vorige: "Deelnemer besloten editie" }
+  { dartnaam: "The Red Bull", vorige: "Deelnemer besloten editie" },
+  { dartnaam: "The Big Kelderpils", vorige: "" }
 ];
 const MAX_PLEKKEN = 0;
