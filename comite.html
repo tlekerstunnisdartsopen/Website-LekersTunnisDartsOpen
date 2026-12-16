@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Wedstrijdcomité | 'T Lekers Tunnis Darts Open</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<meta name="theme-color" content="#07080d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--c1:#37c48e;--bg:#07080d;--ink:#f4f5f8;--muted:#a6abbd;--line:rgba(255,255,255,.12);--warn:#ffb648;--err:#ff6b6b;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;background-image:radial-gradient(60vmax 60vmax at -10% -20%,rgba(55,196,142,.2),transparent 60%)}
+.wrap{max-width:1000px;margin:0 auto;padding:20px max(3vw,14px) 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+h1{font:400 36px/1 "Bebas Neue",sans-serif;letter-spacing:.02em;margin:0}
+h1 small{font:600 13px/1 Inter,sans-serif;color:var(--muted);letter-spacing:0;margin-left:10px}
+.badge{display:inline-block;padding:4px 10px;border-radius:99px;font-size:12px;font-weight:700;background:var(--warn);color:#000;vertical-align:middle;margin-left:8px}
+.hr{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--muted)}
+.glass{background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.03));border:1px solid var(--line);border-radius:18px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{min-height:44px;padding:10px 18px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--c1);color:var(--bg);border-color:var(--c1)}
+.tabs .n{display:inline-block;min-width:22px;padding:0 6px;margin-left:6px;border-radius:99px;background:rgba(0,0,0,.25);font-size:12px}
+section[hidden]{display:none}
+.card{padding:18px;margin-bottom:14px}
+label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px}
+input,textarea{width:100%;min-height:48px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;font:inherit;font-size:17px}
+input:focus,textarea:focus{outline:2px solid var(--c1);outline-offset:1px}
+textarea{min-height:200px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);font:700 15px Inter,sans-serif;cursor:pointer}
+.btn.p{background:var(--c1);border-color:var(--c1);color:var(--bg)}
+.btn.d{color:var(--err);border-color:color-mix(in srgb,var(--err) 50%,transparent)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.s{min-height:38px;padding:6px 14px;font-size:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.matches{display:grid;gap:8px;margin-top:12px;max-height:420px;overflow:auto}
+.m{display:grid;grid-template-columns:70px 1fr auto 1fr;gap:10px;align-items:center;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03);cursor:pointer;text-align:left;color:var(--ink);font:inherit;width:100%}
+.m:hover,.m:focus-visible{border-color:var(--c1);outline:none}
+.m .nr{font-size:12px;font-weight:700;color:var(--muted)}
+.m .nr b{display:block;font:400 22px/1 "Bebas Neue",sans-serif;color:#fff}
+.m .vs{font-size:12px;color:var(--muted);font-weight:700}
+.m .a{font-weight:600}.m .b{font-weight:600;text-align:right}
+.m .won{color:var(--c1)}
+.hint{font-size:14px;color:var(--muted);margin:10px 0 0}
+.form h2{font:400 30px/1.1 "Bebas Neue",sans-serif;margin:0 0 14px;letter-spacing:.02em}
+.form h2 small{font:600 13px Inter,sans-serif;color:var(--muted);margin-left:8px}
+.sp{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pk{padding:16px;border-radius:16px;border:2px solid var(--line);background:rgba(255,255,255,.03)}
+.pk.win{border-color:var(--c1);background:color-mix(in srgb,var(--c1) 12%,transparent)}
+.pk .nm{font:400 30px/1 "Bebas Neue",sans-serif;margin-bottom:12px;letter-spacing:.01em;overflow-wrap:anywhere}
+.wbtn{width:100%;margin-bottom:12px}
+.pk.win .wbtn{background:var(--c1);color:var(--bg);border-color:var(--c1)}
+.fld{margin-bottom:10px}
+.fld[hidden]{display:none}
+.calc{font-size:14px;color:var(--muted);margin-top:4px;min-height:21px}
+.calc b{color:#fff}
+.msg{margin-top:12px;font-size:14px;min-height:21px}
+.msg.e{color:var(--err)}.msg.w{color:var(--warn)}.msg.ok{color:var(--c1)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);padding:14px 22px;border-radius:14px;background:var(--c1);color:var(--bg);font-weight:700;transition:transform .25s;z-index:10}
+.toast.on{transform:translateX(-50%) translateY(0)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;font-variant-numeric:tabular-nums}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.ok{color:var(--c1)}.err{color:var(--err)}
+.login{max-width:420px;margin:12vh auto 0}
+.grp{padding:14px;border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
+.grp ol{margin:8px 0 0;padding-left:0;list-style:none;display:grid;gap:6px}
+.grp li{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.04)}
+.grp li span{flex:1;font-weight:600}
+.fouten{margin:10px 0 0;padding-left:20px;color:var(--warn);font-size:14px;max-height:200px;overflow:auto}
+@media (max-width:640px){.sp{grid-template-columns:1fr}.m{grid-template-columns:56px 1fr;}.m .vs{display:none}.m .b{text-align:left;grid-column:2}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="loginScherm" class="login glass card" hidden>
+    <h1>Wedstrijdcomité</h1>
+    <p class="hint">Log in om uitslagen in te voeren.</p>
+    <form id="loginForm">
+      <div class="fld"><label for="em">E-mail</label><input id="em" type="email" autocomplete="username" required></div>
+      <div class="fld"><label for="pw">Wachtwoord</label><input id="pw" type="password" autocomplete="current-password" required></div>
+      <button class="btn p" type="submit" style="width:100%">Inloggen</button>
+      <div class="msg e" id="loginMsg"></div>
+    </form>
+  </div>
+
+  <div id="app" hidden>
+    <header>
+      <h1>Wedstrijdcomité<span class="badge" id="demo" hidden>DEMO</span><small id="prog"></small></h1>
+      <div class="hr"><a class="btn s" href="stand.html" target="_blank" rel="noopener">Live stand ↗</a><button class="btn s" id="uit" type="button">Uitloggen</button></div>
+    </header>
+    <nav class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-t="invoer">Invoeren</button>
+      <button role="tab" aria-selected="false" data-t="gespeeld">Gespeeld<span class="n" id="nGesp">0</span></button>
+      <button role="tab" aria-selected="false" data-t="gelijk">Gelijke stand<span class="n" id="nGel">0</span></button>
+      <button role="tab" aria-selected="false" data-t="schema">Schema</button>
+    </nav>
+
+    <section id="t-invoer">
+      <div class="glass card">
+        <label for="zoek">Zoek een speler of wedstrijdnummer</label>
+        <input id="zoek" type="search" autocomplete="off" placeholder="Bijvoorbeeld: Vinfish of 57">
+        <div class="matches" id="open"></div>
+        <p class="hint" id="openHint"></p>
+      </div>
+      <div class="glass card form" id="form" hidden>
+        <h2 id="fTitel"></h2>
+        <div class="sp">
+          <div class="pk" id="pk1"><div class="nm" id="n1"></div><button class="btn wbtn" type="button" data-w="1">Winnaar</button>
+            <div class="fld"><label for="d1">Aantal pijlen</label><input id="d1" type="number" inputmode="numeric" min="3" max="99"></div>
+            <div class="fld" id="r1w" hidden><label for="r1">Reststand</label><input id="r1" type="number" inputmode="numeric" min="2" max="501"></div>
+            <div class="calc" id="c1"></div></div>
+          <div class="pk" id="pk2"><div class="nm" id="n2"></div><button class="btn wbtn" type="button" data-w="2">Winnaar</button>
+            <div class="fld"><label for="d2">Aantal pijlen</label><input id="d2" type="number" inputmode="numeric" min="3" max="99"></div>
+            <div class="fld" id="r2w" hidden><label for="r2">Reststand</label><input id="r2" type="number" inputmode="numeric" min="2" max="501"></div>
+            <div class="calc" id="c2"></div></div>
+        </div>
+        <div class="msg" id="fMsg"></div>
+        <div class="row" style="margin-top:12px"><button class="btn p" id="opslaan" type="button">Uitslag opslaan</button><button class="btn" id="annuleer" type="button">Annuleren</button><button class="btn d" id="verwijder" type="button" hidden>Uitslag verwijderen</button></div>
+      </div>
+    </section>
+
+    <section id="t-gespeeld" hidden>
+      <div class="glass card">
+        <label for="zoek2">Zoek</label>
+        <input id="zoek2" type="search" autocomplete="off" placeholder="Speler of wedstrijdnummer">
+        <div style="overflow:auto;margin-top:12px"><table><thead><tr><th>Nr</th><th>Ronde</th><th>Winnaar</th><th>Verliezer</th><th>Pijlen</th><th>Rest</th><th></th></tr></thead><tbody id="gesp"></tbody></table></div>
+      </div>
+    </section>
+
+    <section id="t-gelijk" hidden>
+      <div class="glass card">
+        <p class="hint" style="margin-top:0">Spelers met evenveel overwinningen én hetzelfde gemiddelde. Speel een beslissende leg en zet ze daarna in de juiste volgorde.</p>
+        <div id="groepen"></div>
+      </div>
+    </section>
+
+    <section id="t-schema" hidden>
+      <div class="glass card">
+        <label for="plak">Plak hier het schema uit Excel</label>
+        <p class="hint" style="margin:0 0 10px">Kolommen: <b>Nr</b> (mag weg), <b>Ronde</b>, <b>Speler 1</b>, <b>Speler 2</b>. Selecteer de cellen in Excel, kopieer en plak ze hier.</p>
+        <textarea id="plak" spellcheck="false" placeholder="Nr&#9;Ronde&#9;Speler 1&#9;Speler 2&#10;1&#9;1&#9;The Big Vinfish&#9;Triple Timco"></textarea>
+        <div class="msg" id="sMsg"></div>
+        <ul class="fouten" id="sFout"></ul>
+        <div class="row" style="margin-top:12px"><button class="btn p" id="sOpslaan" type="button" disabled>Schema opslaan</button><button class="btn" id="sTest" type="button">Testschema maken</button></div>
+        <p class="hint">Let op: een nieuw schema opslaan wist alle ingevoerde uitslagen.</p>
+      </div>
+      <div class="glass card">
+        <h2 style="font:400 26px 'Bebas Neue';margin:0 0 8px">Huidig schema</h2>
+        <p class="hint" id="huidig" style="margin:0"></p>
+      </div>
+    </section>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script type="module">
+import { luister, bereken, bewaarSchema, bewaarUitslag, bewaarBeslis, opInlog, inloggen, uitloggen, leesSchema, testSchema, gelijkeGroepen, gem, fmt, isDemo } from './ltdo-live.js';
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let stand = null, sel = null, winnaar = 0, gestart = false, geplakt = null;
+
+const toast = t => { $('toast').textContent = t; $('toast').classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => $('toast').classList.remove('on'), 2200); };
+
+opInlog(u => {
+  $('loginScherm').hidden = !!u; $('app').hidden = !u;
+  if (u && !gestart) { gestart = true; start(); }
+});
+$('loginForm').onsubmit = async e => {
+  e.preventDefault(); $('loginMsg').textContent = '';
+  try { await inloggen($('em').value, $('pw').value); } catch { $('loginMsg').textContent = 'Inloggen mislukt. Controleer e-mail en wachtwoord.'; }
+};
+$('uit').onclick = () => uitloggen();
+$('demo').hidden = !isDemo;
+if (isDemo) $('uit').hidden = true;
+
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-selected', x === b));
+  document.querySelectorAll('section').forEach(s => s.hidden = s.id !== 't-' + b.dataset.t);
+  if (b.dataset.t === 'invoer') $('zoek').focus();
+});
+
+function start() {
+  luister(data => { stand = bereken(data); teken(); }, () => toast('Geen verbinding met de database'));
+  $('zoek').focus();
+}
+
+const past = (m, q) => !q || String(m.nr) === q || m.p1.toLowerCase().includes(q) || m.p2.toLowerCase().includes(q);
+
+function teken() {
+  const u = stand.uitslagen;
+  $('prog').textContent = stand.totaal ? stand.gespeeld + ' van ' + stand.totaal + ' gespeeld' : '';
+  $('nGesp').textContent = stand.gespeeld;
+  const q = $('zoek').value.trim().toLowerCase();
+  const open = stand.schema.filter(m => !u[m.nr] && past(m, q));
+  const rondeNu = Math.min(...stand.schema.filter(m => !u[m.nr]).map(m => m.ronde));
+  open.sort((a, b) => (String(b.nr) === q) - (String(a.nr) === q) || a.ronde - b.ronde || a.nr - b.nr);
+  $('open').innerHTML = open.slice(0, 40).map(m => `<button class="m" type="button" data-nr="${m.nr}"><span class="nr">Ronde ${m.ronde}<b>#${m.nr}</b></span><span class="a">${esc(m.p1)}</span><span class="vs">VS</span><span class="b">${esc(m.p2)}</span></button>`).join('');
+  $('openHint').textContent = !stand.totaal ? 'Er is nog geen schema. Plak het schema in het tabblad Schema.' : !open.length ? (q ? 'Geen open wedstrijd gevonden.' : 'Alle wedstrijden zijn gespeeld.') : (open.length > 40 ? 'Eerste 40 van ' + open.length + ' open wedstrijden. Zoek om te filteren.' : open.length + ' open wedstrijden') + (isFinite(rondeNu) && !q ? ' · bezig met ronde ' + rondeNu : '');
+
+  const q2 = $('zoek2').value.trim().toLowerCase();
+  const gesp = stand.schema.filter(m => u[m.nr] && past(m, q2)).sort((a, b) => (u[b.nr].t || 0) - (u[a.nr].t || 0));
+  $('gesp').innerHTML = gesp.map(m => {
+    const r = u[m.nr], w = r.w === 1 ? m.p1 : m.p2, l = r.w === 1 ? m.p2 : m.p1, dw = r.w === 1 ? r.d1 : r.d2, dl = r.w === 1 ? r.d2 : r.d1;
+    return `<tr><td>#${m.nr}</td><td>${m.ronde}</td><td class="ok">${esc(w)}</td><td>${esc(l)}</td><td>${dw} / ${dl}</td><td>${r.rest}</td><td><button class="btn s" data-edit="${m.nr}">Wijzig</button></td></tr>`;
+  }).join('') || '<tr><td colspan="7" class="hint">Nog geen uitslagen.</td></tr>';
+
+  const gr = gelijkeGroepen(stand);
+  $('nGel').textContent = gr.length;
+  $('groepen').innerHTML = gr.length ? gr.map((g, i) => {
+    const vast = g.every(s => stand.beslis[s.naam] != null);
+    return `<div class="grp" data-g="${i}"><b>${g[0].w} overwinningen · gem. ${fmt(g[0].gem)}</b> ${vast ? '<span class="ok">· volgorde vastgezet</span>' : '<span class="err">· nog beslissen</span>'}<ol>${g.map((s, j) => `<li data-n="${esc(s.naam)}"><span>${j + 1}. ${esc(s.naam)}</span><button class="btn s" data-op="${j}" ${j ? '' : 'disabled'}>↑</button></li>`).join('')}</ol><div class="row" style="margin-top:10px"><button class="btn s p" data-vast="${i}">Volgorde vastzetten</button>${vast ? `<button class="btn s" data-los="${i}">Loslaten</button>` : ''}</div></div>`;
+  }).join('') : '<p class="hint">Er zijn op dit moment geen spelers die precies gelijk staan.</p>';
+
+  $('huidig').textContent = stand.totaal ? stand.totaal + ' wedstrijden · ' + stand.spelers.length + ' spelers · ' + new Set(stand.schema.map(m => m.ronde)).size + ' rondes' : 'Nog geen schema opgeslagen.';
+  if (sel && !stand.schema.find(m => m.nr === sel.nr)) sluit();
+}
+
+$('zoek').addEventListener('input', teken);
+$('zoek2').addEventListener('input', teken);
+$('zoek').addEventListener('keydown', e => { if (e.key === 'Enter') { const b = $('open').querySelector('.m'); if (b) b.click(); } });
+$('open').addEventListener('click', e => { const b = e.target.closest('.m'); if (b) kies(+b.dataset.nr); });
+$('gesp').addEventListener('click', e => { const b = e.target.closest('[data-edit]'); if (b) { document.querySelector('[data-t="invoer"]').click(); kies(+b.dataset.edit); } });
+
+function kies(nr) {
+  sel = stand.schema.find(m => m.nr === nr);
+  const r = stand.uitslagen[nr];
+  $('fTitel').innerHTML = `Wedstrijd #${sel.nr}<small>Ronde ${sel.ronde}${r ? ' · wijzigen' : ''}</small>`;
+  $('n1').textContent = sel.p1; $('n2').textContent = sel.p2;
+  $('d1').value = r ? r.d1 : ''; $('d2').value = r ? r.d2 : '';
+  $('r1').value = r && r.w === 2 ? r.rest : ''; $('r2').value = r && r.w === 1 ? r.rest : '';
+  zetWinnaar(r ? r.w : 0);
+  $('form').hidden = false; $('fMsg').textContent = '';
+  $('opslaan').textContent = r ? 'Wijziging opslaan' : 'Uitslag opslaan';
+  $('annuleer').textContent = 'Annuleren';
+  $('verwijder').hidden = !r;
+  $('form').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  bereken2();
+}
+function zetWinnaar(w) {
+  winnaar = w;
+  $('pk1').classList.toggle('win', w === 1); $('pk2').classList.toggle('win', w === 2);
+  $('r1w').hidden = w !== 2; $('r2w').hidden = w !== 1;
+  document.querySelectorAll('.wbtn').forEach(b => b.textContent = +b.dataset.w === w ? '✓ Winnaar' : 'Winnaar');
+  if (w) (w === 1 ? $('d1') : $('d2')).focus();
+  bereken2();
+}
+document.querySelectorAll('.wbtn').forEach(b => b.onclick = () => zetWinnaar(+b.dataset.w));
+['d1', 'd2', 'r1', 'r2'].forEach(id => $(id).addEventListener('input', bereken2));
+['d1', 'd2', 'r1', 'r2'].forEach(id => $(id).addEventListener('keydown', e => { if (e.key === 'Enter') $('opslaan').click(); }));
+
+function waarden() {
+  const d1 = parseInt($('d1').value, 10), d2 = parseInt($('d2').value, 10);
+  const rest = parseInt((winnaar === 1 ? $('r2') : $('r1')).value, 10);
+  return { d1, d2, rest };
+}
+function controle() {
+  const { d1, d2, rest } = waarden();
+  if (!winnaar) return { fout: 'Kies eerst de winnaar.' };
+  if (!(d1 >= 3) || !(d2 >= 3)) return { fout: 'Vul bij beide spelers het aantal pijlen in.' };
+  if (!(rest >= 2 && rest <= 501)) return { fout: 'Vul de reststand van de verliezer in (2 tot en met 501).' };
+  const dw = winnaar === 1 ? d1 : d2, dl = winnaar === 1 ? d2 : d1;
+  const w = [];
+  if (dw < 9) w.push('minder dan 9 pijlen voor een leg van 501 kan niet');
+  if (dl > dw + 3 || dl < dw - 6) w.push('het verschil in pijlen is ongebruikelijk groot');
+  if (w.some(x => x.includes('kan niet'))) return { fout: 'Controleer de pijlen: ' + w.join(', ') + '.' };
+  return { uitslag: { w: winnaar, d1, d2, rest, t: Date.now() }, waarschuwing: w.length ? 'Let op: ' + w.join(', ') + '. Klopt het? Dan kun je gewoon opslaan.' : '' };
+}
+function bereken2() {
+  const { d1, d2, rest } = waarden();
+  const p1 = winnaar === 1 ? 501 : winnaar === 2 && rest >= 0 ? 501 - rest : null;
+  const p2 = winnaar === 2 ? 501 : winnaar === 1 && rest >= 0 ? 501 - rest : null;
+  $('c1').innerHTML = p1 != null && d1 > 0 ? 'Gemiddelde: <b>' + fmt(gem(p1, d1)) + '</b>' : '';
+  $('c2').innerHTML = p2 != null && d2 > 0 ? 'Gemiddelde: <b>' + fmt(gem(p2, d2)) + '</b>' : '';
+  const c = winnaar && d1 && d2 && rest ? controle() : null;
+  $('fMsg').className = 'msg' + (c && c.fout ? ' e' : c && c.waarschuwing ? ' w' : '');
+  $('fMsg').textContent = c ? c.fout || c.waarschuwing : '';
+}
+function sluit() { sel = null; $('form').hidden = true; $('zoek').value = ''; teken(); $('zoek').focus(); }
+$('annuleer').onclick = sluit;
+$('verwijder').onclick = async () => {
+  if (!sel || !confirm('Uitslag van wedstrijd #' + sel.nr + ' verwijderen? De wedstrijd staat daarna weer open.')) return;
+  await bewaarUitslag(sel.nr, null);
+  toast('Uitslag van #' + sel.nr + ' verwijderd');
+  sluit();
+};
+$('opslaan').onclick = async () => {
+  const c = controle();
+  if (c.fout) { $('fMsg').className = 'msg e'; $('fMsg').textContent = c.fout; return; }
+  $('opslaan').disabled = true;
+  try {
+    await bewaarUitslag(sel.nr, c.uitslag);
+    toast('Wedstrijd #' + sel.nr + ' opgeslagen');
+    sluit();
+  } catch (e) { $('fMsg').className = 'msg e'; $('fMsg').textContent = 'Opslaan mislukt. Controleer de internetverbinding en probeer opnieuw.'; }
+  $('opslaan').disabled = false;
+};
+
+$('groepen').addEventListener('click', async e => {
+  const op = e.target.closest('[data-op]');
+  if (op) { const li = op.closest('li'), prev = li.previousElementSibling; if (prev) { li.parentNode.insertBefore(li, prev); hernummer(li.parentNode); } return; }
+  const v = e.target.closest('[data-vast]'), l = e.target.closest('[data-los]');
+  if (v || l) {
+    const grp = (v || l).closest('.grp'), beslis = { ...stand.beslis };
+    [...grp.querySelectorAll('li')].forEach((li, i) => { if (v) beslis[li.dataset.n] = i + 1; else delete beslis[li.dataset.n]; });
+    await bewaarBeslis(beslis); toast(v ? 'Volgorde vastgezet' : 'Volgorde losgelaten');
+  }
+});
+function hernummer(ol) { [...ol.children].forEach((li, i) => { li.querySelector('span').textContent = (i + 1) + '. ' + li.dataset.n; li.querySelector('button').disabled = !i; li.querySelector('button').dataset.op = i; }); }
+
+function controleerPlak() {
+  const t = $('plak').value.trim();
+  $('sFout').innerHTML = ''; geplakt = null;
+  if (!t) { $('sMsg').textContent = ''; $('sOpslaan').disabled = true; return; }
+  const r = leesSchema(t);
+  geplakt = r.schema;
+  $('sMsg').className = 'msg ' + (r.fouten.length ? 'w' : 'ok');
+  $('sMsg').textContent = r.schema.length + ' wedstrijden · ' + r.spelers + ' spelers · ' + r.rondes + ' rondes' + (r.fouten.length ? ' · ' + r.fouten.length + ' aandachtspunten' : ' · ziet er goed uit');
+  $('sFout').innerHTML = r.fouten.slice(0, 50).map(f => '<li>' + esc(f) + '</li>').join('');
+  $('sOpslaan').disabled = !r.schema.length;
+}
+$('plak').addEventListener('input', controleerPlak);
+$('sTest').onclick = () => {
+  const s = testSchema(64, 6);
+  $('plak').value = 'Nr\tRonde\tSpeler 1\tSpeler 2\n' + s.map(m => [m.nr, m.ronde, m.p1, m.p2].join('\t')).join('\n');
+  controleerPlak();
+};
+$('sOpslaan').onclick = async () => {
+  if (!geplakt) return;
+  const n = stand ? stand.gespeeld : 0;
+  if (!confirm('Schema opslaan met ' + geplakt.length + ' wedstrijden?' + (n ? '\n\nLet op: de ' + n + ' ingevoerde uitslagen worden gewist.' : ''))) return;
+  await bewaarSchema(geplakt);
+  $('plak').value = ''; controleerPlak();
+  toast('Schema opgeslagen');
+  document.querySelector('[data-t="invoer"]').click();
+};
+</script>
+</body>
+</html>

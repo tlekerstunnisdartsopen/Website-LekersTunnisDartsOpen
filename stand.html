@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live stand | 'T Lekers Tunnis Darts Open</title>
+<meta name="description" content="Volg de live ranglijst van 't Lekers Tunnis Darts Open.">
+<link rel="icon" type="image/png" href="favicon.png">
+<meta name="theme-color" content="#07080d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--c1:#37c48e;--c2:#424242;--bg:#07080d;--ink:#f4f5f8;--muted:#a6abbd;--line:rgba(255,255,255,.12);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;
+  background-image:radial-gradient(60vmax 60vmax at -10% -20%,rgba(55,196,142,.26),transparent 60%),radial-gradient(55vmax 55vmax at 110% 110%,rgba(66,66,66,.55),transparent 60%);background-attachment:fixed}
+.wrap{max-width:900px;margin:0 auto;padding:clamp(24px,4vw,48px) max(4vw,14px) 48px}
+.back{display:inline-flex;align-items:center;gap:8px;color:var(--c1);font-weight:600;text-decoration:none;min-height:44px}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin:8px 0 20px}
+h1{font:400 clamp(44px,8vw,72px)/.95 "Bebas Neue",sans-serif;letter-spacing:.01em;margin:0}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--c1);margin-bottom:6px}
+.live i{width:10px;height:10px;border-radius:50%;background:var(--c1);box-shadow:0 0 0 0 rgba(55,196,142,.7);animation:puls 1.6s infinite}
+.live.off{color:var(--muted)}.live.off i{background:var(--muted);animation:none}
+@keyframes puls{70%{box-shadow:0 0 0 10px rgba(55,196,142,0)}100%{box-shadow:0 0 0 0 rgba(55,196,142,0)}}
+.prog{min-width:220px;flex:1;max-width:320px}
+.prog p{margin:0 0 6px;font-size:14px;color:var(--muted);text-align:right}
+.prog p b{color:#fff}
+.bar{height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.bar span{display:block;height:100%;width:0;background:var(--c1);border-radius:99px;transition:width .5s}
+.glass{background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid var(--line);border-radius:20px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.zoek{position:relative;margin-bottom:14px}
+.zoek input{width:100%;min-height:52px;padding:14px 16px 14px 48px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;font:inherit;font-size:16px}
+.zoek input:focus{outline:2px solid var(--c1);outline-offset:1px}
+.zoek svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.legenda{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--muted);margin:0 4px 12px}
+.legenda span{display:inline-flex;align-items:center;gap:8px}
+.legenda i{width:12px;height:12px;border-radius:4px}
+.z1{background:var(--c1)}.z2{background:color-mix(in srgb,var(--c1) 35%,transparent);border:1px solid color-mix(in srgb,var(--c1) 60%,transparent)}.z3{background:rgba(255,255,255,.08);border:1px solid var(--line)}
+.tbl{overflow:hidden}
+table{width:100%;border-collapse:collapse}
+th{padding:14px 10px 10px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);text-align:right;border-bottom:1px solid var(--line)}
+th.l,td.l{text-align:left}
+td{padding:0 10px;height:54px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+tbody tr{cursor:pointer;transition:background .15s}
+tbody tr:hover{background:rgba(255,255,255,.05)}
+tbody tr:focus-visible{outline:2px solid var(--c1);outline-offset:-2px}
+tbody tr:last-child td{border-bottom:0}
+.pl{width:62px}
+.pos{display:inline-grid;place-items:center;min-width:36px;height:32px;padding:0 6px;border-radius:9px;font:400 20px/1 "Bebas Neue",sans-serif;letter-spacing:.02em}
+.pos.z1{color:var(--bg)}
+.naam{font-weight:700;color:#fff}
+.w{font-weight:700;color:#fff}
+.gm{color:#fff}
+.dim{color:var(--muted)}
+.sep td{height:6px;padding:0;background:rgba(55,196,142,.25);border:0}
+.sep.s2 td{background:rgba(255,255,255,.12)}
+.flash{animation:fl 1.6s ease-out}
+@keyframes fl{0%{background:rgba(55,196,142,.35)}100%{background:transparent}}
+.leeg{padding:40px 20px;text-align:center;color:var(--muted)}
+.foot{margin-top:16px;font-size:13px;color:var(--muted);text-align:center}
+dialog{width:min(560px,100%);max-height:min(86vh,800px);padding:0;border:1px solid var(--line);border-radius:24px;background:#10121a;color:var(--ink);overflow:auto}
+dialog::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(4px)}
+.dh{position:sticky;top:0;z-index:1;padding:22px 22px 16px;background:linear-gradient(180deg,#10121a 80%,rgba(16,18,26,0));display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.dh h2{font:400 clamp(34px,6vw,44px)/1 "Bebas Neue",sans-serif;margin:4px 0 0;letter-spacing:.01em}
+.dh .tag{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--c1)}
+.x{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;font-size:22px;cursor:pointer}
+.db{padding:0 22px 24px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:22px}
+.st{padding:12px 8px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--line);text-align:center}
+.st b{display:block;font:400 30px/1 "Bebas Neue",sans-serif;color:#fff}
+.st span{font-size:12px;color:var(--muted)}
+.st.hl{border-color:color-mix(in srgb,var(--c1) 60%,transparent);background:color-mix(in srgb,var(--c1) 12%,transparent)}
+.st.hl b{color:var(--c1)}
+.db h3{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.ml{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:8px}
+.ml li{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.rd{font-size:12px;font-weight:700;color:var(--muted);width:54px}
+.tg{font-weight:600;color:#fff}
+.tg small{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+.res{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;font-weight:700;font-size:15px}
+.res.won{background:var(--c1);color:var(--bg)}
+.res.lost{background:rgba(255,255,255,.08);color:var(--muted)}
+.res.open{border:1px dashed var(--line);color:var(--muted)}
+.ml button{all:unset;cursor:pointer}
+.ml button:hover .tg{color:var(--c1)}
+@media (max-width:600px){.hm{display:none}.stats{grid-template-columns:repeat(2,1fr)}td{height:50px;padding:0 6px}th{padding-left:6px;padding-right:6px}.pl{width:50px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./">← Terug naar de website</a>
+  <div class="head">
+    <div>
+      <div class="live off" id="live"><i></i><span>Verbinden…</span></div>
+      <h1>Live stand</h1>
+    </div>
+    <div class="prog"><p id="progtxt">&nbsp;</p><div class="bar"><span id="bar"></span></div></div>
+  </div>
+
+  <div class="zoek">
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+    <input id="zoek" type="search" placeholder="Zoek een speler" autocomplete="off" aria-label="Zoek een speler">
+  </div>
+  <div class="legenda">
+    <span><i class="z1"></i>Plek 1 t/m 8: laatste 16</span>
+    <span><i class="z2"></i>Plek 9 t/m 24: tussenronde</span>
+  </div>
+
+  <div class="tbl glass">
+    <table>
+      <thead><tr><th class="l pl">#</th><th class="l">Speler</th><th class="hm">G</th><th>W</th><th class="hm">V</th><th>Gem.</th></tr></thead>
+      <tbody id="rijen"></tbody>
+    </table>
+    <div class="leeg" id="leeg" hidden>De stand verschijnt hier zodra het toernooi begint.</div>
+  </div>
+  <p class="foot">Klik op een speler voor al zijn wedstrijden. Bij gelijk aantal overwinningen telt het gemiddelde.</p>
+</div>
+
+<dialog id="dlg" aria-labelledby="dnaam">
+  <div class="dh"><div><div class="tag" id="dtag"></div><h2 id="dnaam"></h2></div><button class="x" id="dx" aria-label="Sluiten">×</button></div>
+  <div class="db" id="dbody"></div>
+</dialog>
+
+<script type="module">
+import { luister, bereken, fmt, isDemo } from './ltdo-live.js';
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let stand = null, vorige = new Map(), open = null;
+
+const zone = p => p <= 8 ? 'z1' : p <= 24 ? 'z2' : 'z3';
+
+function teken() {
+  if (!stand) return;
+  const q = $('zoek').value.trim().toLowerCase();
+  const lijst = stand.spelers.filter(s => !q || s.naam.toLowerCase().includes(q));
+  $('leeg').hidden = stand.spelers.length > 0;
+  $('leeg').textContent = stand.spelers.length ? '' : 'De stand verschijnt hier zodra het toernooi begint.';
+  let html = '';
+  lijst.forEach((s, i) => {
+    if (!q && i > 0) {
+      const p = lijst[i - 1];
+      if (p.plek <= 8 && s.plek > 8) html += '<tr class="sep" aria-hidden="true"><td colspan="6"></td></tr>';
+      if (p.plek <= 24 && s.plek > 24) html += '<tr class="sep s2" aria-hidden="true"><td colspan="6"></td></tr>';
+    }
+    const k = s.w + '|' + s.g + '|' + s.gem2, nieuw = vorige.size && vorige.get(s.naam) !== k;
+    html += `<tr tabindex="0" data-n="${esc(s.naam)}"${nieuw ? ' class="flash"' : ''}><td class="l pl"><span class="pos ${zone(s.plek)}">${s.plek}${s.gelijk ? '=' : ''}</span></td><td class="l naam">${esc(s.naam)}</td><td class="hm dim">${s.g}</td><td class="w">${s.w}</td><td class="hm dim">${s.v}</td><td class="gm">${s.pijlen ? fmt(s.gem) : '<span class="dim">-</span>'}</td></tr>`;
+  });
+  if (q && !lijst.length) html = '<tr><td colspan="6" class="l dim" style="text-align:center">Geen speler gevonden</td></tr>';
+  $('rijen').innerHTML = html;
+  vorige = new Map(stand.spelers.map(s => [s.naam, s.w + '|' + s.g + '|' + s.gem2]));
+  $('progtxt').innerHTML = `<b>${stand.gespeeld}</b> van ${stand.totaal} wedstrijden gespeeld`;
+  $('bar').style.width = (stand.totaal ? stand.gespeeld / stand.totaal * 100 : 0) + '%';
+  if (open) toon(open, false);
+}
+
+function toon(naam, openen = true) {
+  const s = stand.spelers.find(x => x.naam === naam);
+  if (!s) return;
+  open = naam;
+  $('dtag').textContent = s.g ? 'Plek ' + s.plek + (s.gelijk ? ' (gedeeld)' : '') : 'Nog niet gespeeld';
+  $('dnaam').textContent = s.naam;
+  const gespeeld = s.wedstrijden.filter(w => !w.open), nog = s.wedstrijden.filter(w => w.open);
+  const item = w => `<li><span class="rd">Ronde ${w.ronde}</span><button type="button" data-n="${esc(w.tegen)}"><span class="tg">${esc(w.tegen)}<small>${w.open ? 'Wedstrijd ' + w.nr : w.pijlen + ' pijlen · gem. ' + fmt(w.gem) + (w.won ? '' : ' · rest ' + w.rest)}</small></span></button><span class="res ${w.open ? 'open' : w.won ? 'won' : 'lost'}">${w.open ? '?' : w.won ? 'W' : 'V'}</span></li>`;
+  $('dbody').innerHTML = `
+    <div class="stats">
+      <div class="st hl"><b>${s.g ? s.plek : '-'}</b><span>Plek</span></div>
+      <div class="st"><b>${s.w}</b><span>Gewonnen</span></div>
+      <div class="st"><b>${s.v}</b><span>Verloren</span></div>
+      <div class="st"><b>${s.pijlen ? fmt(s.gem) : '-'}</b><span>Gemiddelde</span></div>
+    </div>
+    ${gespeeld.length ? '<h3>Gespeeld</h3><ul class="ml">' + gespeeld.map(item).join('') + '</ul>' : ''}
+    ${nog.length ? '<h3>Nog te spelen</h3><ul class="ml">' + nog.map(item).join('') + '</ul>' : ''}`;
+  if (openen && !$('dlg').open) $('dlg').showModal();
+  const u = new URL(location); u.searchParams.set('speler', naam); history.replaceState(null, '', u);
+}
+
+$('rijen').addEventListener('click', e => { const tr = e.target.closest('tr[data-n]'); if (tr) toon(tr.dataset.n); });
+$('rijen').addEventListener('keydown', e => { if (e.key === 'Enter') { const tr = e.target.closest('tr[data-n]'); if (tr) toon(tr.dataset.n); } });
+$('dbody').addEventListener('click', e => { const b = e.target.closest('button[data-n]'); if (b) { toon(b.dataset.n); $('dlg').scrollTop = 0; } });
+$('dx').onclick = () => $('dlg').close();
+$('dlg').addEventListener('click', e => { if (e.target === $('dlg')) $('dlg').close(); });
+$('dlg').addEventListener('close', () => { open = null; const u = new URL(location); u.searchParams.delete('speler'); history.replaceState(null, '', u); });
+$('zoek').addEventListener('input', teken);
+
+let eerste = true;
+luister(data => {
+  stand = bereken(data);
+  $('live').className = 'live';
+  $('live').querySelector('span').textContent = isDemo ? 'Demo' : 'Live';
+  teken();
+  if (eerste) { eerste = false; const p = new URLSearchParams(location.search).get('speler'); if (p) toon(p); }
+}, () => { $('live').className = 'live off'; $('live').querySelector('span').textContent = 'Geen verbinding'; });
+</script>
+<script data-goatcounter="https://ltdo.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
