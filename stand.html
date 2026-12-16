@@ -144,7 +144,7 @@ function teken() {
       if (p.plek <= 24 && s.plek > 24) html += '<tr class="sep s2" aria-hidden="true"><td colspan="6"></td></tr>';
     }
     const k = s.w + '|' + s.g + '|' + s.gem2, nieuw = vorige.size && vorige.get(s.naam) !== k;
-    html += `<tr tabindex="0" data-n="${esc(s.naam)}"${nieuw ? ' class="flash"' : ''}><td class="l pl"><span class="pos ${zone(s.plek)}">${s.plek}${s.gelijk ? '=' : ''}</span></td><td class="l naam">${esc(s.naam)}</td><td class="hm dim">${s.g}</td><td class="w">${s.w}</td><td class="hm dim">${s.v}</td><td class="gm">${s.pijlen ? fmt(s.gem) : '<span class="dim">-</span>'}</td></tr>`;
+    html += `<tr tabindex="0" data-n="${esc(s.naam)}"${nieuw ? ' class="flash"' : ''}><td class="l pl"><span class="pos ${zone(s.plek)}">${s.plek}${s.gelijk ? '=' : ''}</span></td><td class="l naam">${esc(s.naam)}</td><td class="hm dim">${s.g}</td><td class="w">${s.w}</td><td class="hm dim">${s.v}</td><td class="gm">${s.g ? fmt(s.gem) : '<span class="dim">-</span>'}</td></tr>`;
   });
   if (q && !lijst.length) html = '<tr><td colspan="6" class="l dim" style="text-align:center">Geen speler gevonden</td></tr>';
   $('rijen').innerHTML = html;
@@ -161,13 +161,13 @@ function toon(naam, openen = true) {
   $('dtag').textContent = s.g ? 'Plek ' + s.plek + (s.gelijk ? ' (gedeeld)' : '') : 'Nog niet gespeeld';
   $('dnaam').textContent = s.naam;
   const gespeeld = s.wedstrijden.filter(w => !w.open), nog = s.wedstrijden.filter(w => w.open);
-  const item = w => `<li><span class="rd">Ronde ${w.ronde}</span><button type="button" data-n="${esc(w.tegen)}"><span class="tg">${esc(w.tegen)}<small>${w.open ? 'Wedstrijd ' + w.nr : w.pijlen + ' pijlen · gem. ' + fmt(w.gem) + (w.won ? '' : ' · rest ' + w.rest)}</small></span></button><span class="res ${w.open ? 'open' : w.won ? 'won' : 'lost'}">${w.open ? '?' : w.won ? 'W' : 'V'}</span></li>`;
+  const item = w => `<li><span class="rd">Ronde ${w.ronde}</span><button type="button" data-n="${esc(w.tegen)}"><span class="tg">${esc(w.tegen)}<small>${w.open ? 'Wedstrijd ' + w.nr : 'Legs ' + w.legs + ' · gem. ' + fmt(w.gem)}</small></span></button><span class="res ${w.open ? 'open' : w.won ? 'won' : 'lost'}">${w.open ? '?' : w.won ? 'W' : 'V'}</span></li>`;
   $('dbody').innerHTML = `
     <div class="stats">
       <div class="st hl"><b>${s.g ? s.plek : '-'}</b><span>Plek</span></div>
       <div class="st"><b>${s.w}</b><span>Gewonnen</span></div>
       <div class="st"><b>${s.v}</b><span>Verloren</span></div>
-      <div class="st"><b>${s.pijlen ? fmt(s.gem) : '-'}</b><span>Gemiddelde</span></div>
+      <div class="st"><b>${s.g ? fmt(s.gem) : '-'}</b><span>Gemiddelde</span></div>
     </div>
     ${gespeeld.length ? '<h3>Gespeeld</h3><ul class="ml">' + gespeeld.map(item).join('') + '</ul>' : ''}
     ${nog.length ? '<h3>Nog te spelen</h3><ul class="ml">' + nog.map(item).join('') + '</ul>' : ''}`;

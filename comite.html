@@ -53,8 +53,8 @@ textarea{min-height:200px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace}
 .pk{padding:16px;border-radius:16px;border:2px solid var(--line);background:rgba(255,255,255,.03)}
 .pk.win{border-color:var(--c1);background:color-mix(in srgb,var(--c1) 12%,transparent)}
 .pk .nm{font:400 30px/1 "Bebas Neue",sans-serif;margin-bottom:12px;letter-spacing:.01em;overflow-wrap:anywhere}
-.wbtn{width:100%;margin-bottom:12px}
-.pk.win .wbtn{background:var(--c1);color:var(--bg);border-color:var(--c1)}
+.wl{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:-4px 0 12px}
+.pk.win .wl{color:var(--c1)}
 .fld{margin-bottom:10px}
 .fld[hidden]{display:none}
 .calc{font-size:14px;color:var(--muted);margin-top:4px;min-height:21px}
@@ -111,14 +111,12 @@ th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute
       <div class="glass card form" id="form" hidden>
         <h2 id="fTitel"></h2>
         <div class="sp">
-          <div class="pk" id="pk1"><div class="nm" id="n1"></div><button class="btn wbtn" type="button" data-w="1">Winnaar</button>
-            <div class="fld"><label for="d1">Aantal pijlen</label><input id="d1" type="number" inputmode="numeric" min="3" max="99"></div>
-            <div class="fld" id="r1w" hidden><label for="r1">Reststand</label><input id="r1" type="number" inputmode="numeric" min="2" max="501"></div>
-            <div class="calc" id="c1"></div></div>
-          <div class="pk" id="pk2"><div class="nm" id="n2"></div><button class="btn wbtn" type="button" data-w="2">Winnaar</button>
-            <div class="fld"><label for="d2">Aantal pijlen</label><input id="d2" type="number" inputmode="numeric" min="3" max="99"></div>
-            <div class="fld" id="r2w" hidden><label for="r2">Reststand</label><input id="r2" type="number" inputmode="numeric" min="2" max="501"></div>
-            <div class="calc" id="c2"></div></div>
+          <div class="pk" id="pk1"><div class="nm" id="n1"></div><div class="wl" id="c1">&nbsp;</div>
+            <div class="fld"><label for="l1">Legs gewonnen</label><input id="l1" type="number" inputmode="numeric" min="0" max="20"></div>
+            <div class="fld"><label for="a1">Gemiddelde</label><input id="a1" type="text" inputmode="decimal" placeholder="bijv. 54,32"></div></div>
+          <div class="pk" id="pk2"><div class="nm" id="n2"></div><div class="wl" id="c2">&nbsp;</div>
+            <div class="fld"><label for="l2">Legs gewonnen</label><input id="l2" type="number" inputmode="numeric" min="0" max="20"></div>
+            <div class="fld"><label for="a2">Gemiddelde</label><input id="a2" type="text" inputmode="decimal" placeholder="bijv. 54,32"></div></div>
         </div>
         <div class="msg" id="fMsg"></div>
         <div class="row" style="margin-top:12px"><button class="btn p" id="opslaan" type="button">Uitslag opslaan</button><button class="btn" id="annuleer" type="button">Annuleren</button><button class="btn d" id="verwijder" type="button" hidden>Uitslag verwijderen</button></div>
@@ -129,7 +127,7 @@ th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute
       <div class="glass card">
         <label for="zoek2">Zoek</label>
         <input id="zoek2" type="search" autocomplete="off" placeholder="Speler of wedstrijdnummer">
-        <div style="overflow:auto;margin-top:12px"><table><thead><tr><th>Nr</th><th>Ronde</th><th>Winnaar</th><th>Verliezer</th><th>Pijlen</th><th>Rest</th><th></th></tr></thead><tbody id="gesp"></tbody></table></div>
+        <div style="overflow:auto;margin-top:12px"><table><thead><tr><th>Nr</th><th>Ronde</th><th>Winnaar</th><th>Verliezer</th><th>Legs</th><th>Gem.</th><th></th></tr></thead><tbody id="gesp"></tbody></table></div>
       </div>
     </section>
 
@@ -160,7 +158,7 @@ th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute
 <div class="toast" id="toast" role="status"></div>
 
 <script type="module">
-import { luister, bereken, bewaarSchema, bewaarUitslag, bewaarBeslis, opInlog, inloggen, uitloggen, leesSchema, testSchema, gelijkeGroepen, gem, fmt, isDemo } from './ltdo-live.js';
+import { luister, bereken, leesUitslag, getal, bewaarSchema, bewaarUitslag, bewaarBeslis, opInlog, inloggen, uitloggen, leesSchema, testSchema, gelijkeGroepen, gem, fmt, isDemo } from './ltdo-live.js';
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 let stand = null, sel = null, winnaar = 0, gestart = false, geplakt = null;
@@ -206,8 +204,8 @@ function teken() {
   const q2 = $('zoek2').value.trim().toLowerCase();
   const gesp = stand.schema.filter(m => u[m.nr] && past(m, q2)).sort((a, b) => (u[b.nr].t || 0) - (u[a.nr].t || 0));
   $('gesp').innerHTML = gesp.map(m => {
-    const r = u[m.nr], w = r.w === 1 ? m.p1 : m.p2, l = r.w === 1 ? m.p2 : m.p1, dw = r.w === 1 ? r.d1 : r.d2, dl = r.w === 1 ? r.d2 : r.d1;
-    return `<tr><td>#${m.nr}</td><td>${m.ronde}</td><td class="ok">${esc(w)}</td><td>${esc(l)}</td><td>${dw} / ${dl}</td><td>${r.rest}</td><td><button class="btn s" data-edit="${m.nr}">Wijzig</button></td></tr>`;
+    const r = leesUitslag(u[m.nr]), w1 = r.w === 1;
+    return `<tr><td>#${m.nr}</td><td>${m.ronde}</td><td class="ok">${esc(w1 ? m.p1 : m.p2)}</td><td>${esc(w1 ? m.p2 : m.p1)}</td><td>${w1 ? r.l1 + '-' + r.l2 : r.l2 + '-' + r.l1}</td><td>${fmt(w1 ? r.a1 : r.a2)} / ${fmt(w1 ? r.a2 : r.a1)}</td><td><button class="btn s" data-edit="${m.nr}">Wijzig</button></td></tr>`;
   }).join('') || '<tr><td colspan="7" class="hint">Nog geen uitslagen.</td></tr>';
 
   const gr = gelijkeGroepen(stand);
@@ -229,55 +227,42 @@ $('gesp').addEventListener('click', e => { const b = e.target.closest('[data-edi
 
 function kies(nr) {
   sel = stand.schema.find(m => m.nr === nr);
-  const r = stand.uitslagen[nr];
+  const r = leesUitslag(stand.uitslagen[nr]);
   $('fTitel').innerHTML = `Wedstrijd #${sel.nr}<small>Ronde ${sel.ronde}${r ? ' · wijzigen' : ''}</small>`;
   $('n1').textContent = sel.p1; $('n2').textContent = sel.p2;
-  $('d1').value = r ? r.d1 : ''; $('d2').value = r ? r.d2 : '';
-  $('r1').value = r && r.w === 2 ? r.rest : ''; $('r2').value = r && r.w === 1 ? r.rest : '';
-  zetWinnaar(r ? r.w : 0);
+  $('l1').value = r ? r.l1 : ''; $('l2').value = r ? r.l2 : '';
+  $('a1').value = r ? fmt(r.a1) : ''; $('a2').value = r ? fmt(r.a2) : '';
   $('form').hidden = false; $('fMsg').textContent = '';
   $('opslaan').textContent = r ? 'Wijziging opslaan' : 'Uitslag opslaan';
-  $('annuleer').textContent = 'Annuleren';
   $('verwijder').hidden = !r;
   $('form').scrollIntoView({ behavior: 'smooth', block: 'start' });
   bereken2();
+  $('l1').focus();
 }
-function zetWinnaar(w) {
-  winnaar = w;
-  $('pk1').classList.toggle('win', w === 1); $('pk2').classList.toggle('win', w === 2);
-  $('r1w').hidden = w !== 2; $('r2w').hidden = w !== 1;
-  document.querySelectorAll('.wbtn').forEach(b => b.textContent = +b.dataset.w === w ? '✓ Winnaar' : 'Winnaar');
-  if (w) (w === 1 ? $('d1') : $('d2')).focus();
-  bereken2();
-}
-document.querySelectorAll('.wbtn').forEach(b => b.onclick = () => zetWinnaar(+b.dataset.w));
-['d1', 'd2', 'r1', 'r2'].forEach(id => $(id).addEventListener('input', bereken2));
-['d1', 'd2', 'r1', 'r2'].forEach(id => $(id).addEventListener('keydown', e => { if (e.key === 'Enter') $('opslaan').click(); }));
+['l1', 'l2', 'a1', 'a2'].forEach(id => $(id).addEventListener('input', bereken2));
+['l1', 'l2', 'a1', 'a2'].forEach(id => $(id).addEventListener('keydown', e => { if (e.key === 'Enter') $('opslaan').click(); }));
 
 function waarden() {
-  const d1 = parseInt($('d1').value, 10), d2 = parseInt($('d2').value, 10);
-  const rest = parseInt((winnaar === 1 ? $('r2') : $('r1')).value, 10);
-  return { d1, d2, rest };
+  return { l1: parseInt($('l1').value, 10), l2: parseInt($('l2').value, 10), a1: getal($('a1').value), a2: getal($('a2').value) };
 }
 function controle() {
-  const { d1, d2, rest } = waarden();
-  if (!winnaar) return { fout: 'Kies eerst de winnaar.' };
-  if (!(d1 >= 3) || !(d2 >= 3)) return { fout: 'Vul bij beide spelers het aantal pijlen in.' };
-  if (!(rest >= 2 && rest <= 501)) return { fout: 'Vul de reststand van de verliezer in (2 tot en met 501).' };
-  const dw = winnaar === 1 ? d1 : d2, dl = winnaar === 1 ? d2 : d1;
+  const { l1, l2, a1, a2 } = waarden();
+  if (!(l1 >= 0) || !(l2 >= 0)) return { fout: 'Vul bij beide spelers het aantal gewonnen legs in.' };
+  if (l1 === l2) return { fout: 'De legs staan gelijk. Er moet een winnaar zijn.' };
+  if (!(a1 > 0) || !(a2 > 0)) return { fout: 'Vul bij beide spelers het gemiddelde in.' };
+  if (a1 > 180 || a2 > 180) return { fout: 'Een gemiddelde kan niet hoger zijn dan 180.' };
   const w = [];
-  if (dw < 9) w.push('minder dan 9 pijlen voor een leg van 501 kan niet');
-  if (dl > dw + 3 || dl < dw - 6) w.push('het verschil in pijlen is ongebruikelijk groot');
-  if (w.some(x => x.includes('kan niet'))) return { fout: 'Controleer de pijlen: ' + w.join(', ') + '.' };
-  return { uitslag: { w: winnaar, d1, d2, rest, t: Date.now() }, waarschuwing: w.length ? 'Let op: ' + w.join(', ') + '. Klopt het? Dan kun je gewoon opslaan.' : '' };
+  if (a1 > 110 || a2 > 110) w.push('een gemiddelde boven de 110 is erg hoog');
+  if (a1 < 15 || a2 < 15) w.push('een gemiddelde onder de 15 is erg laag');
+  return { uitslag: { l1, l2, a1: Math.round(a1 * 100) / 100, a2: Math.round(a2 * 100) / 100, t: Date.now() }, waarschuwing: w.length ? 'Let op: ' + w.join(' en ') + '. Klopt het? Dan kun je gewoon opslaan.' : '' };
 }
 function bereken2() {
-  const { d1, d2, rest } = waarden();
-  const p1 = winnaar === 1 ? 501 : winnaar === 2 && rest >= 0 ? 501 - rest : null;
-  const p2 = winnaar === 2 ? 501 : winnaar === 1 && rest >= 0 ? 501 - rest : null;
-  $('c1').innerHTML = p1 != null && d1 > 0 ? 'Gemiddelde: <b>' + fmt(gem(p1, d1)) + '</b>' : '';
-  $('c2').innerHTML = p2 != null && d2 > 0 ? 'Gemiddelde: <b>' + fmt(gem(p2, d2)) + '</b>' : '';
-  const c = winnaar && d1 && d2 && rest ? controle() : null;
+  const { l1, l2, a1, a2 } = waarden();
+  const w = l1 >= 0 && l2 >= 0 && l1 !== l2 ? (l1 > l2 ? 1 : 2) : 0;
+  $('pk1').classList.toggle('win', w === 1); $('pk2').classList.toggle('win', w === 2);
+  $('c1').innerHTML = w === 1 ? '✓ Winnaar' : '&nbsp;'; $('c2').innerHTML = w === 2 ? '✓ Winnaar' : '&nbsp;';
+  const klaar = l1 >= 0 && l2 >= 0 && a1 > 0 && a2 > 0;
+  const c = klaar ? controle() : null;
   $('fMsg').className = 'msg' + (c && c.fout ? ' e' : c && c.waarschuwing ? ' w' : '');
   $('fMsg').textContent = c ? c.fout || c.waarschuwing : '';
 }

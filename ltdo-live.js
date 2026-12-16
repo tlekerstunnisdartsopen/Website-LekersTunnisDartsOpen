@@ -92,30 +92,41 @@ export async function uitloggen() {
 export const gem = (punten, pijlen) => pijlen ? punten / pijlen * 3 : 0;
 export const fmt = n => n.toFixed(2).replace('.', ',');
 
+export const getal = v => parseFloat(String(v ?? '').replace(',', '.'));
+
+export function leesUitslag(r) {
+  if (!r) return null;
+  if (r.l1 != null) return { w: r.l1 > r.l2 ? 1 : 2, l1: r.l1, l2: r.l2, a1: r.a1, a2: r.a2, t: r.t };
+  if (r.w && r.d1) {
+    const p1 = r.w === 1 ? 501 : 501 - r.rest, p2 = r.w === 2 ? 501 : 501 - r.rest;
+    return { w: r.w, l1: r.w === 1 ? 1 : 0, l2: r.w === 2 ? 1 : 0, a1: gem(p1, r.d1), a2: gem(p2, r.d2), t: r.t };
+  }
+  return null;
+}
+
 export function bereken(data) {
   const schema = data.schema || [], uit = data.uitslagen || {}, beslis = data.beslis || {};
   const S = new Map();
   const speler = naam => {
-    if (!S.has(naam)) S.set(naam, { naam, g: 0, w: 0, v: 0, punten: 0, pijlen: 0, wedstrijden: [] });
+    if (!S.has(naam)) S.set(naam, { naam, g: 0, w: 0, v: 0, lv: 0, lt: 0, somGem: 0, wedstrijden: [] });
     return S.get(naam);
   };
   let gespeeld = 0;
   for (const m of schema) {
-    const a = speler(m.p1), b = speler(m.p2), r = uit[m.nr];
-    if (r && (r.w === 1 || r.w === 2)) {
+    const a = speler(m.p1), b = speler(m.p2), r = leesUitslag(uit[m.nr]);
+    if (r) {
       gespeeld++;
-      const pA = r.w === 1 ? 501 : 501 - r.rest, pB = r.w === 2 ? 501 : 501 - r.rest;
-      for (const [s, p, d, t, won] of [[a, pA, r.d1, m.p2, r.w === 1], [b, pB, r.d2, m.p1, r.w === 2]]) {
+      for (const [s, lv, lt, av, t, won] of [[a, r.l1, r.l2, r.a1, m.p2, r.w === 1], [b, r.l2, r.l1, r.a2, m.p1, r.w === 2]]) {
         s.g++; won ? s.w++ : s.v++;
-        s.punten += p; s.pijlen += d;
-        s.wedstrijden.push({ nr: m.nr, ronde: m.ronde, tegen: t, won, pijlen: d, gem: gem(p, d), rest: won ? 0 : r.rest });
+        s.lv += lv; s.lt += lt; s.somGem += av;
+        s.wedstrijden.push({ nr: m.nr, ronde: m.ronde, tegen: t, won, legs: lv + '-' + lt, gem: av });
       }
     } else {
       a.wedstrijden.push({ nr: m.nr, ronde: m.ronde, tegen: m.p2, open: true });
       b.wedstrijden.push({ nr: m.nr, ronde: m.ronde, tegen: m.p1, open: true });
     }
   }
-  const lijst = [...S.values()].map(s => ({ ...s, gem: gem(s.punten, s.pijlen), gem2: Math.round(gem(s.punten, s.pijlen) * 100) }));
+  const lijst = [...S.values()].map(s => { const g = s.g ? s.somGem / s.g : 0; return { ...s, gem: g, gem2: Math.round(g * 100) }; });
   lijst.forEach(s => s.wedstrijden.sort((x, y) => x.ronde - y.ronde || x.nr - y.nr));
   const bv = s => beslis[s.naam] ?? 999;
   lijst.sort((x, y) => y.w - x.w || y.gem2 - x.gem2 || bv(x) - bv(y) || x.naam.localeCompare(y.naam, 'nl'));
