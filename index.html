@@ -345,6 +345,268 @@ h2{font:400 clamp(34px,5vw,48px)/1.05 "Bebas Neue",sans-serif;letter-spacing:.02
 </section>
 
 <style>
+.finale{padding:0 0 clamp(50px,7vw,90px)}
+.finale .grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(10px,2vw,24px);align-items:center}
+.finale .tag{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--c1);margin-bottom:10px}
+.finale h2{margin-bottom:14px}
+.finale p{color:#d7dae3;font-size:17px;margin:0 0 14px}
+.finale .publiek{display:flex;gap:12px;align-items:flex-start;margin-top:20px;padding:16px 18px;border-radius:16px;border:1px solid color-mix(in srgb,var(--c1) 45%,transparent);background:color-mix(in srgb,var(--c1) 10%,transparent)}
+.finale .publiek b{color:#fff}
+.finale .publiek p{margin:0;font-size:16px}
+.finale .klein{font-size:15px;color:var(--muted)}
+.finale .beeld{margin:0 calc(-1 * clamp(0px,4vw,60px)) 0 0}
+.finale canvas{display:block;width:100%;aspect-ratio:3/2;-webkit-mask-image:radial-gradient(ellipse 75% 75% at 50% 50%,#000 70%,transparent 100%);mask-image:radial-gradient(ellipse 75% 75% at 50% 50%,#000 70%,transparent 100%)}
+@media(max-width:860px){.finale .grid{grid-template-columns:minmax(0,1fr);gap:0}.finale .tekst{display:contents}.finale .tekst>*{order:3}.finale .tekst>.tag{order:1;justify-self:start}.finale .tekst>h2{order:1;margin-bottom:0}.finale .beeld{order:2;margin:4px 0 8px}}
+</style>
+<section class="finale" id="zaterdag">
+  <div class="wrap">
+    <div class="grid">
+      <div class="tekst">
+        <span class="tag">Zaterdag 27 februari</span>
+        <h2>Finaledag op het podium</h2>
+        <p>Op zaterdag wordt 't Dorpshuus ons eigen Ally Pally. De beste 16 komen één voor één op met hun eigen opkomstnummer, dwars door de zaal naar het podium. Daar gooien ze onder de spots, voor een zaal vol publiek, tot er één kampioen over is.</p>
+        <p class="klein">Op vrijdag spelen alle deelnemers de kwalificatie. De beste 16 spelen op zaterdag op het podium.</p>
+        <div class="publiek"><p><b>Publiek is van harte welkom.</b> Je hoeft niet zelf te darten om erbij te zijn. Kom kijken, zing mee met de opkomsten en vier het feest mee.</p></div>
+      </div>
+      <div class="beeld">
+        <canvas id="zaal3d" role="img" aria-label="Tekening van de zaal op zaterdag: het podium met het dartbord, biertafels vol publiek en de opkomst langs de zijkant"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+
+(() => {
+const cv = document.getElementById('zaal3d');
+if (!cv) return;
+const T = [55, 196, 142];
+const segs = [], faces = [], bundels = [];
+const L = (a, b, k = 'w', w = 1) => segs.push([a, b, k, w]);
+const Fc = (pts, k = 'w') => faces.push([pts, k]);
+
+function box(x0, x1, y0, y1, z0, z1, k = 'w', fill = true, kf = 'w') {
+  const v = [[x0,y0,z0],[x1,y0,z0],[x1,y1,z0],[x0,y1,z0],[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]];
+  [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]].forEach(([a,b]) => L(v[a], v[b], k));
+  if (fill) [[0,1,2,3],[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]].forEach(f => Fc(f.map(i => v[i]), kf));
+}
+function cyl(x, y, z0, z1, r, n, k = 'w') {
+  const ring = z => Array.from({ length: n }, (_, i) => [x + r * Math.cos(i / n * 6.283), y + r * Math.sin(i / n * 6.283), z]);
+  const a = ring(z0), b = ring(z1);
+  for (let i = 0; i < n; i++) { L(a[i], a[(i + 1) % n], k); L(b[i], b[(i + 1) % n], k); if (i % Math.max(1, n / 6 | 0) === 0) L(a[i], b[i], k); }
+  Fc(b, 'w');
+}
+function ring(cx, cy, cz, r, n, plane, k, w = 1) {
+  const p = i => { const a = i / n * 6.283; return plane === 'xz' ? [cx + r * Math.cos(a), cy, cz + r * Math.sin(a)] : [cx + r * Math.cos(a), cy + r * Math.sin(a), cz]; };
+  for (let i = 0; i < n; i++) L(p(i), p(i + 1), k, w);
+}
+
+function persoon(x, y, z, opt = {}) {
+  const k = opt.k || 'p', zit = opt.zit, s = opt.s || 1;
+  const hb = zit ? 0 : .8 * s, ht = .55 * s, hw = .2 * s, d = .12 * s;
+  if (!zit) { box(x - hw * .8, x - .03, y - d, y + d, z, z + hb, k, false); box(x + .03, x + hw * .8, y - d, y + d, z, z + hb, k, false); }
+  const t0 = z + hb, t1 = t0 + ht;
+  box(x - hw, x + hw, y - d, y + d, t0, t1, k, true, 'p');
+  const hz = t1 + .14 * s, hr = .11 * s;
+  const hd = [[x, y, hz + hr], [x, y, hz - hr], [x - hr, y, hz], [x + hr, y, hz], [x, y - hr, hz], [x, y + hr, hz]];
+  [[0,2],[0,3],[0,4],[0,5],[1,2],[1,3],[1,4],[1,5],[2,4],[4,3],[3,5],[5,2]].forEach(([a,b]) => L(hd[a], hd[b], k));
+  if (opt.armen) { L([x - hw, y, t1 - .05], [x - hw - .18, y, t1 + .45], k, 1.4); L([x + hw, y, t1 - .05], [x + hw + .18, y, t1 + .45], k, 1.4); }
+  else if (opt.gooi) { L([x + hw, y, t1 - .05], [x + hw + .05, y - .3, t1 + .2], k, 1.4); L([x - hw, y, t1 - .05], [x - hw, y, t0 + .1], k); }
+  else { L([x - hw, y, t1 - .05], [x - hw - .04, y, t0 + .05], k); L([x + hw, y, t1 - .05], [x + hw + .04, y, t0 + .05], k); }
+}
+
+const W = 9, Ln = 15, H = 4;
+for (let x = 1; x < W; x += 1) L([x, x > 1.4 && x < 7.6 ? 3.4 : 0, 0], [x, Ln, 0], 'g');
+for (let y = 1; y < Ln; y += 1) { if (y < 3.4) { L([0, y, 0], [1.5, y, 0], 'g'); L([7.5, y, 0], [W, y, 0], 'g'); } else L([0, y, 0], [W, y, 0], 'g'); }
+L([0,0,0],[0,Ln,0],'t',1.6); L([0,0,0],[W,0,0],'w',1); L([W,0,0],[W,Ln,0],'t',1.6); L([0,Ln,0],[W,Ln,0],'t',1.6);
+L([0,0,0],[0,0,H],'w',1.2); L([W,0,0],[W,0,H],'w',1.2); L([0,Ln,0],[0,Ln,H],'w',1.2);
+L([0,0,H],[W,0,H],'w',1.2); L([0,0,H],[0,Ln,H],'w',1.2);
+for (let y = 3; y < Ln; y += 3) L([0, y, 0], [0, y, H], 'g');
+Fc([[0,0,0],[0,Ln,0],[0,Ln,H],[0,0,H]], 'wall');
+for (let x = .45; x < W; x += .45) L([x, 0, 0], [x, 0, H], 'c');
+Fc([[0,0,0],[W,0,0],[W,0,H],[0,0,H]], 'cur');
+{
+  const cx0 = 4.5, cz0 = .8, Y = .015, RX = 2.95, RZ = 3.1;
+  const pt = (s, a) => [cx0 + s * RX * Math.cos(a), Y, cz0 + s * RZ * Math.sin(a)];
+  const seg = Math.PI / 10, grenzen = [0];
+  for (let a = Math.PI / 2 - seg * 4.5; a < Math.PI; a += seg) grenzen.push(a);
+  grenzen.push(Math.PI);
+    const boog = (s, a0, a1, k, w) => { const n = Math.max(2, Math.ceil((a1 - a0) / .04)); for (let i = 0; i < n; i++) L(pt(s, a0 + (a1 - a0) * i / n), pt(s, a0 + (a1 - a0) * (i + 1) / n), k, w); };
+  const D = .88, r = v => v * D;
+  const rb = r(.037), ro = r(.094), t0 = r(.585), t1 = r(.63), d0 = r(.953);
+  [[rb, 'bd', 1], [ro, 'bd', 1], [t0, 'bd', 1.2], [t1, 'bd', 1.2], [d0, 'bd', 1.2], [D, 'bd', 1.4], [1, 'bd2', 1.2]].forEach(([s, k, w]) => boog(s, 0, Math.PI, k, w));
+  grenzen.slice(1, -1).forEach(a => L(pt(ro, a), pt(D, a), 'bd2', 1));
+  const vlak = (s0, s1, a0, a1, k) => { const q = [], n = 8; for (let i = 0; i <= n; i++) q.push(pt(s1, a0 + (a1 - a0) * i / n)); for (let i = n; i >= 0; i--) q.push(pt(s0, a0 + (a1 - a0) * i / n)); Fc(q, k); };
+  vlak(0, rb, 0, Math.PI, 'bdT'); vlak(rb, ro, 0, Math.PI, 'bdB'); vlak(D, 1, 0, Math.PI, 'bdX');
+  for (let i = 0; i < grenzen.length - 1; i++) {
+    const a0 = grenzen[i], a1 = grenzen[i + 1], even = i % 2 === 0;
+    vlak(ro, t0, a0, a1, even ? 'bdL' : 'bdD');
+    vlak(t0, t1, a0, a1, even ? 'bdT' : 'bdB');
+    vlak(t1, d0, a0, a1, even ? 'bdL' : 'bdD');
+    vlak(d0, D, a0, a1, even ? 'bdT' : 'bdB');
+  }
+}
+
+{
+  const fp = [[1.5, 0], [7.5, 0], [7.5, 2.5], [5.4, 2.5], [5.4, 3.4], [3.6, 3.4], [3.6, 2.5], [1.5, 2.5]], z1 = .8;
+  for (let i = 0; i < fp.length; i++) {
+    const [ax, ay] = fp[i], [bx2, by] = fp[(i + 1) % fp.length];
+    L([ax, ay, 0], [bx2, by, 0], 'w'); L([ax, ay, z1], [bx2, by, z1], 'w'); L([ax, ay, 0], [ax, ay, z1], 'w');
+    Fc([[ax, ay, 0], [bx2, by, 0], [bx2, by, z1], [ax, ay, z1]], 's');
+  }
+  Fc([[1.5, 0, z1], [7.5, 0, z1], [7.5, 2.5, z1], [1.5, 2.5, z1]], 's');
+  Fc([[3.6, 2.5, z1], [5.4, 2.5, z1], [5.4, 3.4, z1], [3.6, 3.4, z1]], 's');
+}
+box(3.95, 5.05, .05, 2.37, .8, .83, 'w', true, 'mat');
+L([3.95, 2.37, .84], [5.05, 2.37, .84], 'o', 3);
+box(3.95, 5.05, 2.37, 2.41, .83, .87, 'o', false);
+for (let i = 0; i < 3; i++) { const h = .8 * (3 - i) / 4, x0 = 1.5 - (i + 1) * .3; box(x0, x0 + .3, 1.2, 2.2, 0, h, 'w', true, 's'); }
+
+const bx = 4.5, bz = .8 + 1.73;
+ring(bx, .03, bz, .32, 28, 'xz', 'w');
+ring(bx, .02, bz, .225, 40, 'xz', 'b', 1.8);
+ring(bx, .02, bz, .2, 32, 'xz', 'b', 1);
+ring(bx, .02, bz, .13, 28, 'xz', 'b', 1);
+ring(bx, .02, bz, .115, 28, 'xz', 'b', 1);
+ring(bx, .02, bz, .016, 10, 'xz', 'b', 1.4);
+for (let i = 0; i < 20; i++) { const a = (i * 18 + 9) * Math.PI / 180; L([bx + .016 * Math.cos(a), .02, bz + .016 * Math.sin(a)], [bx + .225 * Math.cos(a), .02, bz + .225 * Math.sin(a)], 'b', .8); }
+
+const ty0 = 1.1, ty1 = 1.4, tz0 = 3.6, tz1 = 3.9;
+for (const [y, z] of [[ty0, tz0], [ty1, tz0], [ty0, tz1], [ty1, tz1]]) L([1, y, z], [8, y, z], 'w', 1);
+for (let x = 1; x <= 8.01; x += .35) { L([x, ty0, tz0], [x, ty1, tz1], 'g'); L([x, ty0, tz0], [x, ty0, tz1], 'g'); L([x, ty1, tz0], [x, ty1, tz1], 'g'); }
+L([1, ty0 + .15, tz1], [1, ty0 + .15, H], 'w'); L([8, ty0 + .15, tz1], [8, ty0 + .15, H], 'w');
+const spots = [[2, 'l'], [3.3, 'l'], [4.5, 's'], [5.7, 'l'], [7, 'l']];
+for (const [x, k] of spots) { cyl(x, ty0 + .15, tz0 - .3, tz0, .12, 8, 'w'); }
+function bundel(x, tgt, r, k) {
+  const top = [x, ty0 + .15, tz0 - .3], n = 12;
+  const rand = [];
+  for (let i = 0; i < n; i++) { const a = i / n * 6.283, p = [tgt[0] + r * Math.cos(a), tgt[1] + r * Math.sin(a), tgt[2]]; rand.push(p); if (i % 6 === 0) L(top, p, k, .7); }
+  bundels.push({ top, rand, k });
+}
+bundel(4.5, [4.5, 2.6, .81], .55, 's');
+bundel(2, [2.6, 4.2, 0], .9, 'v'); bundel(7, [6.4, 4.2, 0], .9, 'v');
+bundel(3.3, [2.5, 1.5, .81], .75, 't'); bundel(5.7, [6.5, 1.5, .81], .75, 't');
+
+persoon(4.5, 2.55, .8, { gooi: 1, k: 'h' });
+
+L([1.0, 2.2, .01], [1.0, Ln, .01], 'o', 3);
+L([.05, 2.2, .01], [.05, Ln, .01], 't', 1.2);
+persoon(.55, 9, 0, { armen: 1, k: 'h' });
+
+let sd = 3; const rnd = () => (sd = sd * 16807 % 2147483647) / 2147483647;
+const rows = [1.9, 3.75, 5.95, 7.8], Y0 = 4.6, Y1 = 11.2;
+for (const cx of rows) {
+  box(cx - .25, cx + .25, Y0, Y1, .7, .75, 'w', true, 'tb');
+  for (const y of [Y0 + .2, Y0 + 2, Y0 + 2.4, Y0 + 4.2, Y0 + 4.6, Y1 - .2]) for (const xx of [cx - .2, cx + .2]) L([xx, y, 0], [xx, y, .7], 'g');
+  for (const s of [-1, 1]) {
+    const bxx = cx + s * .55;
+    box(bxx - .12, bxx + .12, Y0, Y1, .42, .46, 'w', true, 'tb');
+    for (const y of [Y0 + .2, Y1 - .2]) L([bxx, y, 0], [bxx, y, .42], 'g');
+    for (let y = Y0 + .35; y < Y1; y += .58) persoon(bxx + s * .05, y, .46, { zit: 1, armen: rnd() < .22, s: .95 });
+  }
+  for (let y = Y0 + .4; y < Y1; y += .7) if (rnd() < .6) cyl(cx + (rnd() - .5) * .2, y, .75, .92, .045, 6, 'o');
+}
+
+const st = [[2.5, 12.6], [5.0, 13.0], [7.4, 12.5], [3.7, 14.3], [6.4, 14.3]];
+for (const [x, y] of st) {
+  cyl(x, y, 1.08, 1.12, .32, 16, 'w'); L([x, y, 0], [x, y, 1.08], 'w', 1.2); ring(x, y, 0, .22, 12, 'xy', 'w');
+  cyl(x + .05, y, 1.12, 1.28, .045, 6, 'o');
+  const n = rnd() < .5 ? 2 : 3;
+  for (let i = 0; i < n; i++) { const a = i / n * 6.283 + rnd(); persoon(x + .62 * Math.cos(a), y + .62 * Math.sin(a), 0, { armen: rnd() < .3 }); }
+}
+
+const STIJL = {
+  w: [210, 220, 235, .55], g: [150, 165, 185, .13], t: [...T, .95], o: [...T, 1], c: [120, 130, 150, .16],
+  p: [200, 212, 228, .42], h: [190, 255, 226, 1], b: [235, 225, 205, .95], s: [255, 236, 200, .35], v: [40, 140, 230, .45], bd: [55, 196, 142, .75], bd2: [120, 170, 220, .35]
+};
+const FILL = { mat: 'rgba(55,196,142,.22)', bdT: 'rgba(55,196,142,.38)', bdB: 'rgba(40,140,230,.38)', bdL: 'rgba(225,235,245,.11)', bdD: 'rgba(0,0,0,.4)', bdX: 'rgba(0,0,0,.45)', w: 'rgba(255,255,255,.025)', s: 'rgba(55,196,142,.06)', tb: 'rgba(255,255,255,.05)', p: 'rgba(255,255,255,.04)', wall: 'rgba(255,255,255,.018)', cur: 'rgba(0,0,0,.45)' };
+
+const cx = cv.getContext('2d');
+let Wp, Hp, dpr;
+function maat() { dpr = Math.min(2, devicePixelRatio || 1); Wp = cv.clientWidth; Hp = cv.clientHeight; cv.width = Wp * dpr; cv.height = Hp * dpr; }
+maat();
+
+const doel = [4.5, 7.6, .4];
+function camera(t) {
+  const per = 30, f = (t % per) / per, s = Math.sin(f * 6.283);
+  const az = (148 + 20 * s) * Math.PI / 180;
+  const el = (36 + 5 * Math.cos(f * 6.283)) * Math.PI / 180;
+  const zoom = .5 - .5 * Math.cos(f * 2 * 6.283);
+  const R = 26.5 - 2.5 * zoom;
+  const tg = [doel[0], doel[1] - 1.6 * zoom, doel[2] + .3 * zoom];
+  return { pos: [tg[0] + R * Math.cos(el) * Math.sin(az), tg[1] - R * Math.cos(el) * Math.cos(az), tg[2] + R * Math.sin(el)], tg };
+}
+function projector(cam) {
+  const [px, py, pz] = cam.pos, f = [cam.tg[0] - px, cam.tg[1] - py, cam.tg[2] - pz];
+  const n = Math.hypot(...f); f[0] /= n; f[1] /= n; f[2] /= n;
+  let r = [-f[1], f[0], 0]; const rn = Math.hypot(...r); r = r.map(v => v / rn);
+  const u = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]];
+  if (u[2] < 0) { u[0] = -u[0]; u[1] = -u[1]; u[2] = -u[2]; }
+  const foc = Math.min(Wp, Hp * 1.5) * .9;
+  return p => {
+    const d = [p[0] - px, p[1] - py, p[2] - pz];
+    const z = d[0] * f[0] + d[1] * f[1] + d[2] * f[2];
+    const x = d[0] * r[0] + d[1] * r[1] + d[2] * r[2];
+    const y = d[0] * u[0] + d[1] * u[1] + d[2] * u[2];
+    return [Wp / 2 + x / z * foc, Hp * .5 - y / z * foc, z];
+  };
+}
+const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+const deeltjes = Array.from({ length: 140 }, () => [rnd() * W, rnd() * Ln, rnd() * H, rnd()]);
+
+function teken(t) {
+  const pr = projector(camera(t));
+  cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  cx.clearRect(0, 0, Wp, Hp);
+
+  const fs = faces.map(([pts, k]) => { const q = pts.map(pr); return { q, k, z: q.reduce((s, p) => s + p[2], 0) / q.length }; }).filter(f => f.q.every(p => p[2] > .1)).sort((a, b) => b.z - a.z);
+  for (const f of fs) { cx.beginPath(); f.q.forEach((p, i) => i ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1])); cx.closePath(); cx.fillStyle = FILL[f.k] || FILL.w; cx.fill(); }
+
+  const bc = pr([bx, .02, bz]);
+  const sg = cx.createRadialGradient(bc[0], bc[1], 0, bc[0], bc[1], 900 / bc[2] * 2.2);
+  sg.addColorStop(0, 'rgba(255,240,210,.35)'); sg.addColorStop(1, 'rgba(255,240,210,0)');
+  cx.fillStyle = sg; cx.beginPath(); cx.arc(bc[0], bc[1], 900 / bc[2] * 2.2, 0, 6.283); cx.fill();
+
+  cx.globalCompositeOperation = 'lighter';
+  for (const b of bundels) {
+    const t = pr(b.top), q = b.rand.map(pr), c = STIJL[b.k];
+    if (t[2] < .1 || q.some(p => p[2] < .1)) continue;
+    const g2 = cx.createLinearGradient(t[0], t[1], q[0][0], q[0][1] > t[1] ? q[0][1] : t[1] + 200);
+    g2.addColorStop(0, rgba(c, b.k === 's' ? .16 : b.k === 't' ? .16 : .12)); g2.addColorStop(1, rgba(c, .015));
+    cx.fillStyle = g2;
+    for (let i = 0; i < q.length; i++) { const a = q[i], d = q[(i + 1) % q.length]; cx.beginPath(); cx.moveTo(t[0], t[1]); cx.lineTo(a[0], a[1]); cx.lineTo(d[0], d[1]); cx.closePath(); cx.fill(); }
+  }
+  cx.globalCompositeOperation = 'source-over';
+  const groepen = {};
+  for (const [a, b, k, w] of segs) { const p = pr(a), q = pr(b); if (p[2] < .1 || q[2] < .1) continue; (groepen[k + '|' + w] ||= []).push(p, q); }
+  cx.lineCap = 'round';
+  const volgorde = ['g', 'c', 'bd2', 'bd', 'w', 'p', 's', 'v', 't', 'o', 'b', 'h'];
+  for (const key of Object.keys(groepen).sort((a, b) => volgorde.indexOf(a.split('|')[0]) - volgorde.indexOf(b.split('|')[0]))) {
+    const [k, w] = key.split('|'), c = STIJL[k], arr = groepen[key];
+    const glow = k === 't' || k === 'o' || k === 'h' || k === 'v';
+    const pad = () => { cx.beginPath(); for (let i = 0; i < arr.length; i += 2) { cx.moveTo(arr[i][0], arr[i][1]); cx.lineTo(arr[i + 1][0], arr[i + 1][1]); } };
+    if (glow) { pad(); cx.strokeStyle = rgba(c, c[3] * .18); cx.lineWidth = +w * 6; cx.stroke(); pad(); cx.strokeStyle = rgba(c, c[3] * .35); cx.lineWidth = +w * 2.8; cx.stroke(); }
+    pad(); cx.strokeStyle = rgba(c, c[3]); cx.lineWidth = +w; cx.stroke();
+  }
+  for (const d of deeltjes) { const p = pr([d[0], d[1], (d[2] + t * .05 * (d[3] + .3)) % H]); if (p[2] < .1) continue; cx.fillStyle = rgba(T, .15 + .35 * d[3]); cx.beginPath(); cx.arc(p[0], p[1], .6 + d[3] * 1.2, 0, 6.283); cx.fill(); }
+}
+
+const stil = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let zichtbaar = false, bezig = false, t0 = performance.now(), laatste = 0, tijd = 0;
+const stap = 1000 / (Wp < 700 ? 30 : 60);
+const loop = n => {
+  if (!zichtbaar || document.hidden) { bezig = false; return; }
+  if (n - laatste >= stap - 2) { tijd += Math.min(n - laatste, 100) / 1000; laatste = n; teken(tijd); }
+  requestAnimationFrame(loop);
+};
+const start = () => { if (stil) { teken(0); return; } if (!bezig && zichtbaar && !document.hidden) { bezig = true; laatste = performance.now(); requestAnimationFrame(loop); } };
+new ResizeObserver(() => { maat(); teken(tijd); }).observe(cv);
+new IntersectionObserver(e => { zichtbaar = e[0].isIntersecting; start(); }, { rootMargin: '100px' }).observe(cv);
+document.addEventListener('visibilitychange', start);
+teken(0);
+})();
+</script>
+
+<style>
 .signup{padding:0 0 clamp(50px,7vw,90px)}
 .formbox{padding:clamp(18px,3vw,32px);text-align:center}
 .formbox iframe{width:100%;height:900px;border:0;border-radius:14px;background:#fff}
@@ -389,7 +651,7 @@ h2{font:400 clamp(34px,5vw,48px)/1.05 "Bebas Neue",sans-serif;letter-spacing:.02
             <input name="telefoon" type="tel" autocomplete="tel" inputmode="tel" required placeholder="06 12345678"></label>
           <label class="fld"><span>Opkomstnummer</span>
             <input name="opkomst" placeholder="Nummer + artiest">
-            <small>Alleen van toepassing later in het toernooi.</small></label>
+            <small>*Alleen van toepassing later in het toernooi.</small></label>
         </div>
         <p class="ferr" id="ferr" role="alert"></p>
         <button class="cta send" id="send" type="submit">Inschrijven</button>
