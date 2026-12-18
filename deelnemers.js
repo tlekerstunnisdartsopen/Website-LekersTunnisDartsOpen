@@ -18,6 +18,10 @@ const DEELNEMERS = [
   { dartnaam: "The United Strand", vorige: "" },
   { dartnaam: "The Red Bull", vorige: "Deelnemer besloten editie" },
   { dartnaam: "The Big Kelderpils", vorige: "" },
-  { dartnaam: "Pieleke", vorige: "" }
+  { dartnaam: "Pieleke", vorige: "" },
+  { dartnaam: "No Mercy", vorige: "" },
+  { dartnaam: "Maestro J", vorige: "" },
+  { dartnaam: "Dirty Duroc", vorige: "" },
+  { dartnaam: "The Magic", vorige: "" }
 ];
 const MAX_PLEKKEN = 0;
