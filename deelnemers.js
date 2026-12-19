@@ -22,6 +22,7 @@ const DEELNEMERS = [
   { dartnaam: "No Mercy", vorige: "" },
   { dartnaam: "Maestro J", vorige: "" },
   { dartnaam: "Dirty Duroc", vorige: "" },
-  { dartnaam: "The Magic", vorige: "" }
+  { dartnaam: "The Magic", vorige: "" },
+  { dartnaam: "BuzZzyY", vorige: "" }
 ];
 const MAX_PLEKKEN = 0;
