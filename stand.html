@@ -23,6 +23,7 @@ h1{font:400 clamp(44px,8vw,72px)/.95 "Bebas Neue",sans-serif;letter-spacing:.01e
 .live i{width:10px;height:10px;border-radius:50%;background:var(--c1);box-shadow:0 0 0 0 rgba(55,196,142,.7);animation:puls 1.6s infinite}
 .live.off{color:var(--muted)}.live.off i{background:var(--muted);animation:none}
 @keyframes puls{70%{box-shadow:0 0 0 10px rgba(55,196,142,0)}100%{box-shadow:0 0 0 0 rgba(55,196,142,0)}}
+.tnaam{margin:6px 0 0;font-size:15px;font-weight:600;color:var(--c1)}
 .prog{min-width:220px;flex:1;max-width:320px}
 .prog p{margin:0 0 6px;font-size:14px;color:var(--muted);text-align:right}
 .prog p b{color:#fff}
@@ -75,7 +76,7 @@ dialog::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(4px)}
 .db h3{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
 .ml{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:8px}
 .ml li{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
-.rd{font-size:12px;font-weight:700;color:var(--muted);width:54px}
+.rd{font-size:12px;font-weight:700;color:var(--muted);width:64px}
 .tg{font-weight:600;color:#fff}
 .tg small{display:block;font-weight:400;font-size:13px;color:var(--muted)}
 .res{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;font-weight:700;font-size:15px}
@@ -84,6 +85,30 @@ dialog::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(4px)}
 .res.open{border:1px dashed var(--line);color:var(--muted)}
 .ml button{all:unset;cursor:pointer}
 .ml button:hover .tg{color:var(--c1)}
+.seg{display:inline-flex;gap:4px;padding:4px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid var(--line);margin-bottom:16px}
+.seg button{min-height:42px;padding:8px 18px;border:0;border-radius:10px;background:none;color:var(--muted);font:600 15px Inter,sans-serif;cursor:pointer}
+.seg button[aria-selected="true"]{background:var(--c1);color:var(--bg)}
+.kampioen{padding:22px;margin-bottom:16px;text-align:center;border-color:color-mix(in srgb,var(--c1) 60%,transparent);background:color-mix(in srgb,var(--c1) 14%,transparent)}
+.kampioen span{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--c1)}
+.kampioen b{display:block;font:400 clamp(36px,7vw,56px)/1 "Bebas Neue",sans-serif;color:#fff;margin-top:6px}
+.kr{margin-bottom:22px}
+.kr h2{font:400 30px/1 "Bebas Neue",sans-serif;letter-spacing:.02em;margin:0 0 4px}
+.kr p{margin:0 0 12px;font-size:13px;color:var(--muted)}
+.kg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.km{border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.04);overflow:hidden}
+.kp{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:6px;align-items:center;padding:10px 12px;min-height:44px}
+.kp+.kp{border-top:1px solid var(--line)}
+.kp .s{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.kp .n{font-weight:600;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kp .n.ph{font-weight:400;color:var(--muted);font-size:14px}
+.kp .l{font:400 22px/1 "Bebas Neue",sans-serif;color:var(--muted);min-width:18px;text-align:right}
+.kp.w .n{color:var(--c1)}.kp.w .l{color:var(--c1)}
+.kp.lo .n{color:var(--muted)}
+.kp button{all:unset;cursor:pointer}.kp button:hover{text-decoration:underline}
+.br{display:grid;grid-template-columns:repeat(4,minmax(175px,1fr));gap:14px;overflow-x:auto;padding-bottom:8px}
+.bcw{display:flex;flex-direction:column}
+.bc{flex:1;display:flex;flex-direction:column;justify-content:space-around;gap:10px}
+.bcw h3{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 2px}
 @media (max-width:600px){.hm{display:none}.stats{grid-template-columns:repeat(2,1fr)}td{height:50px;padding:0 6px}th{padding-left:6px;padding-right:6px}.pl{width:50px}}
 </style>
 </head>
@@ -94,10 +119,14 @@ dialog::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(4px)}
     <div>
       <div class="live off" id="live"><i></i><span>Verbinden…</span></div>
       <h1>Live stand</h1>
+      <p class="tnaam" id="tnaam" hidden></p>
     </div>
     <div class="prog"><p id="progtxt">&nbsp;</p><div class="bar"><span id="bar"></span></div></div>
   </div>
 
+  <div class="seg" id="seg" hidden role="tablist"><button type="button" data-v="rang" aria-selected="true">Ranglijst</button><button type="button" data-v="ko" aria-selected="false">Knock-out</button></div>
+  <div id="vKO" hidden></div>
+  <div id="vRang">
   <div class="zoek">
     <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
     <input id="zoek" type="search" placeholder="Zoek een speler" autocomplete="off" aria-label="Zoek een speler">
@@ -115,6 +144,7 @@ dialog::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(4px)}
     <div class="leeg" id="leeg" hidden>De stand verschijnt hier zodra het toernooi begint.</div>
   </div>
   <p class="foot">Klik op een speler voor al zijn wedstrijden. Bij gelijk aantal overwinningen telt het gemiddelde.</p>
+  </div>
 </div>
 
 <dialog id="dlg" aria-labelledby="dnaam">
@@ -123,10 +153,10 @@ dialog::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(4px)}
 </dialog>
 
 <script type="module">
-import { luister, bereken, fmt, isDemo } from './ltdo-live.js';
+import { luister, bereken, fmt, isDemo, knockout, koVoorSpeler } from './ltdo-live.js?v=4';
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-let stand = null, vorige = new Map(), open = null;
+let stand = null, ko = null, vorige = new Map(), open = null, view = 'rang';
 
 const zone = p => p <= 8 ? 'z1' : p <= 24 ? 'z2' : 'z3';
 
@@ -144,15 +174,41 @@ function teken() {
       if (p.plek <= 24 && s.plek > 24) html += '<tr class="sep s2" aria-hidden="true"><td colspan="6"></td></tr>';
     }
     const k = s.w + '|' + s.g + '|' + s.gem2, nieuw = vorige.size && vorige.get(s.naam) !== k;
-    html += `<tr tabindex="0" data-n="${esc(s.naam)}"${nieuw ? ' class="flash"' : ''}><td class="l pl"><span class="pos ${zone(s.plek)}">${s.plek}${s.gelijk ? '=' : ''}</span></td><td class="l naam">${esc(s.naam)}</td><td class="hm dim">${s.g}</td><td class="w">${s.w}</td><td class="hm dim">${s.v}</td><td class="gm">${s.g ? fmt(s.gem) : '<span class="dim">-</span>'}</td></tr>`;
+    html += `<tr tabindex="0" data-n="${esc(s.naam)}"${nieuw ? ' class="flash"' : ''}><td class="l pl"><span class="pos ${s.g ? zone(s.plek) : 'z3'}">${s.g ? s.plek + (s.gelijk ? '=' : '') : '-'}</span></td><td class="l naam">${esc(s.naam)}</td><td class="hm dim">${s.g}</td><td class="w">${s.w}</td><td class="hm dim">${s.v}</td><td class="gm">${s.g ? fmt(s.gem) : '<span class="dim">-</span>'}</td></tr>`;
   });
   if (q && !lijst.length) html = '<tr><td colspan="6" class="l dim" style="text-align:center">Geen speler gevonden</td></tr>';
   $('rijen').innerHTML = html;
   vorige = new Map(stand.spelers.map(s => [s.naam, s.w + '|' + s.g + '|' + s.gem2]));
   $('progtxt').innerHTML = `<b>${stand.gespeeld}</b> van ${stand.totaal} wedstrijden gespeeld`;
   $('bar').style.width = (stand.totaal ? stand.gespeeld / stand.totaal * 100 : 0) + '%';
+  tekenKO();
   if (open) toon(open, false);
 }
+
+function kaart(m) {
+  const rij = (p, s, l, legs) => {
+    const w = m.winnaar && m.winnaar === p, x = m.winnaar && m.winnaar !== p;
+    return `<div class="kp${w ? ' w' : x ? ' lo' : ''}"><span class="s">${s ? '#' + s : ''}</span>${p ? `<button type="button" class="n" data-n="${esc(p)}">${esc(p)}</button>` : `<span class="n ph">${esc(l)}</span>`}<span class="l">${m.r ? legs : ''}</span></div>`;
+  };
+  return `<div class="km">${rij(m.p1, m.s1, m.l1, m.r && m.r.l1)}${rij(m.p2, m.s2, m.l2, m.r && m.r.l2)}</div>`;
+}
+function tekenKO() {
+  $('seg').hidden = !ko;
+  if (!ko && view === 'ko') zet('rang');
+  if (!ko) return;
+  const T = ko.rondes.find(r => r.k === 'T'), B = ko.rondes.filter(r => r.k !== 'T');
+  $('vKO').innerHTML = (ko.kampioen ? `<div class="glass kampioen"><span>Kampioen</span><b>${esc(ko.kampioen)}</b></div>` : '') +
+    (T ? `<div class="kr"><h2>Tussenronde</h2><p>First to ${ko.formaat.T ?? 2} · de hoogst geklasseerde speler begint</p><div class="kg">${T.matches.map(kaart).join('')}</div></div>` : '') +
+    `<div class="kr"><h2>Knock-out</h2><p>${B[0].naam} t/m finale</p><div class="br" style="grid-template-columns:repeat(${B.length},minmax(175px,1fr))">${B.map(r => `<div class="bcw"><h3>${r.naam} · first to ${ko.formaat[r.k] ?? 2}</h3><div class="bc">${r.matches.map(kaart).join('')}</div></div>`).join('')}</div></div>`;
+}
+function zet(v) {
+  view = v;
+  document.querySelectorAll('#seg button').forEach(b => b.setAttribute('aria-selected', b.dataset.v === v));
+  $('vRang').hidden = v !== 'rang'; $('vKO').hidden = v !== 'ko';
+  const u = new URL(location); if (v === 'ko') u.searchParams.set('view', 'ko'); else u.searchParams.delete('view'); history.replaceState(null, '', u);
+}
+$('seg').addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (b) zet(b.dataset.v); });
+$('vKO').addEventListener('click', e => { const b = e.target.closest('button[data-n]'); if (b) toon(b.dataset.n); });
 
 function toon(naam, openen = true) {
   const s = stand.spelers.find(x => x.naam === naam);
@@ -160,7 +216,7 @@ function toon(naam, openen = true) {
   open = naam;
   $('dtag').textContent = s.g ? 'Plek ' + s.plek + (s.gelijk ? ' (gedeeld)' : '') : 'Nog niet gespeeld';
   $('dnaam').textContent = s.naam;
-  const gespeeld = s.wedstrijden.filter(w => !w.open), nog = s.wedstrijden.filter(w => w.open);
+  const gespeeld = s.wedstrijden.filter(w => !w.open), nog = s.wedstrijden.filter(w => w.open), kow = koVoorSpeler(ko, s.naam);
   const item = w => `<li><span class="rd">Ronde ${w.ronde}</span><button type="button" data-n="${esc(w.tegen)}"><span class="tg">${esc(w.tegen)}<small>${w.open ? 'Wedstrijd ' + w.nr : 'Legs ' + w.legs + ' · gem. ' + fmt(w.gem)}</small></span></button><span class="res ${w.open ? 'open' : w.won ? 'won' : 'lost'}">${w.open ? '?' : w.won ? 'W' : 'V'}</span></li>`;
   $('dbody').innerHTML = `
     <div class="stats">
@@ -170,7 +226,8 @@ function toon(naam, openen = true) {
       <div class="st"><b>${s.g ? fmt(s.gem) : '-'}</b><span>Gemiddelde</span></div>
     </div>
     ${gespeeld.length ? '<h3>Gespeeld</h3><ul class="ml">' + gespeeld.map(item).join('') + '</ul>' : ''}
-    ${nog.length ? '<h3>Nog te spelen</h3><ul class="ml">' + nog.map(item).join('') + '</ul>' : ''}`;
+    ${nog.length ? '<h3>Nog te spelen</h3><ul class="ml">' + nog.map(item).join('') + '</ul>' : ''}
+    ${kow.length ? '<h3>Knock-out</h3><ul class="ml">' + kow.map(w => `<li><span class="rd">${w.ronde}</span><button type="button" data-n="${esc(w.tegen || '')}"><span class="tg">${w.tegen ? esc(w.tegen) : 'Nog onbekend'}<small>${w.open ? 'Nog te spelen' : 'Legs ' + w.legs + ' · gem. ' + fmt(w.gem)}</small></span></button><span class="res ${w.open ? 'open' : w.won ? 'won' : 'lost'}">${w.open ? '?' : w.won ? 'W' : 'V'}</span></li>`).join('') + '</ul>' : ''}`;
   if (openen && !$('dlg').open) $('dlg').showModal();
   const u = new URL(location); u.searchParams.set('speler', naam); history.replaceState(null, '', u);
 }
@@ -185,11 +242,13 @@ $('zoek').addEventListener('input', teken);
 
 let eerste = true;
 luister(data => {
-  stand = bereken(data);
+  stand = bereken(data); ko = knockout(data);
+  $('tnaam').hidden = !data.naam; $('tnaam').textContent = data.naam || '';
+  if (data.naam) document.title = 'Live stand ' + data.naam;
   $('live').className = 'live';
   $('live').querySelector('span').textContent = isDemo ? 'Demo' : 'Live';
   teken();
-  if (eerste) { eerste = false; const p = new URLSearchParams(location.search).get('speler'); if (p) toon(p); }
+  if (eerste) { eerste = false; const q = new URLSearchParams(location.search); if (q.get('view') === 'ko' && ko) zet('ko'); const p = q.get('speler'); if (p) toon(p); }
 }, () => { $('live').className = 'live off'; $('live').querySelector('span').textContent = 'Geen verbinding'; });
 </script>
 <script data-goatcounter="https://ltdo.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
