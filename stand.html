@@ -131,10 +131,7 @@ dialog::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(4px)}
     <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
     <input id="zoek" type="search" placeholder="Zoek een speler" autocomplete="off" aria-label="Zoek een speler">
   </div>
-  <div class="legenda">
-    <span><i class="z1"></i>Plek 1 t/m 8: laatste 16</span>
-    <span><i class="z2"></i>Plek 9 t/m 24: tussenronde</span>
-  </div>
+  <div class="legenda" id="legenda" hidden></div>
 
   <div class="tbl glass">
     <table>
@@ -153,12 +150,21 @@ dialog::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(4px)}
 </dialog>
 
 <script type="module">
-import { luister, bereken, fmt, isDemo, knockout, koVoorSpeler } from './ltdo-live.js?v=4';
+import { luister, bereken, fmt, isDemo, knockout, koVoorSpeler, TOERNOOI } from './ltdo-live.js?v=6';
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 let stand = null, ko = null, vorige = new Map(), open = null, view = 'rang';
 
-const zone = p => p <= 8 ? 'z1' : p <= 24 ? 'z2' : 'z3';
+let grens = null; // { D: direct door, T: laatste plek in de knock-out, K: grootte }
+const RN = n => n === 2 ? 'de finale' : n === 4 ? 'de halve finale' : n === 8 ? 'de kwartfinale' : 'de laatste ' + n;
+function zetGrens(data) {
+  const p = data.ko || data.koPlan || (TOERNOOI === 'vrijdag' ? { grootte: 16, direct: 8 } : null);
+  if (!p || !p.grootte) { grens = null; } else { const K = p.grootte, D = Math.min(p.direct ?? 8, K); grens = { K, D, T: 2 * K - D }; }
+  const l = $('legenda');
+  l.hidden = !grens;
+  if (grens) l.innerHTML = `<span><i class="z1"></i>Plek 1 t/m ${grens.D}: ${RN(grens.K)}</span>` + (grens.T > grens.D ? `<span><i class="z2"></i>Plek ${grens.D + 1} t/m ${grens.T}: tussenronde</span>` : '');
+}
+const zone = p => !grens ? 'z3' : p <= grens.D ? 'z1' : p <= grens.T ? 'z2' : 'z3';
 
 function teken() {
   if (!stand) return;
@@ -170,8 +176,8 @@ function teken() {
   lijst.forEach((s, i) => {
     if (!q && i > 0) {
       const p = lijst[i - 1];
-      if (p.plek <= 8 && s.plek > 8) html += '<tr class="sep" aria-hidden="true"><td colspan="6"></td></tr>';
-      if (p.plek <= 24 && s.plek > 24) html += '<tr class="sep s2" aria-hidden="true"><td colspan="6"></td></tr>';
+      if (grens && p.plek <= grens.D && s.plek > grens.D) html += '<tr class="sep" aria-hidden="true"><td colspan="6"></td></tr>';
+      if (grens && grens.T > grens.D && p.plek <= grens.T && s.plek > grens.T) html += '<tr class="sep s2" aria-hidden="true"><td colspan="6"></td></tr>';
     }
     const k = s.w + '|' + s.g + '|' + s.gem2, nieuw = vorige.size && vorige.get(s.naam) !== k;
     html += `<tr tabindex="0" data-n="${esc(s.naam)}"${nieuw ? ' class="flash"' : ''}><td class="l pl"><span class="pos ${s.g ? zone(s.plek) : 'z3'}">${s.g ? s.plek + (s.gelijk ? '=' : '') : '-'}</span></td><td class="l naam">${esc(s.naam)}</td><td class="hm dim">${s.g}</td><td class="w">${s.w}</td><td class="hm dim">${s.v}</td><td class="gm">${s.g ? fmt(s.gem) : '<span class="dim">-</span>'}</td></tr>`;
@@ -217,7 +223,7 @@ function toon(naam, openen = true) {
   $('dtag').textContent = s.g ? 'Plek ' + s.plek + (s.gelijk ? ' (gedeeld)' : '') : 'Nog niet gespeeld';
   $('dnaam').textContent = s.naam;
   const gespeeld = s.wedstrijden.filter(w => !w.open), nog = s.wedstrijden.filter(w => w.open), kow = koVoorSpeler(ko, s.naam);
-  const item = w => `<li><span class="rd">Ronde ${w.ronde}</span><button type="button" data-n="${esc(w.tegen)}"><span class="tg">${esc(w.tegen)}<small>${w.open ? 'Wedstrijd ' + w.nr : 'Legs ' + w.legs + ' · gem. ' + fmt(w.gem)}</small></span></button><span class="res ${w.open ? 'open' : w.won ? 'won' : 'lost'}">${w.open ? '?' : w.won ? 'W' : 'V'}</span></li>`;
+  const item = w => `<li><span class="rd">${w.inhaal ? 'Inhaalronde' : 'Ronde ' + w.ronde}</span><button type="button" data-n="${esc(w.tegen)}"><span class="tg">${esc(w.tegen)}<small>${w.open ? 'Wedstrijd ' + w.nr : 'Legs ' + w.legs + ' · gem. ' + fmt(w.gem)}</small></span></button><span class="res ${w.open ? 'open' : w.won ? 'won' : 'lost'}">${w.open ? '?' : w.won ? 'W' : 'V'}</span></li>`;
   $('dbody').innerHTML = `
     <div class="stats">
       <div class="st hl"><b>${s.g ? s.plek : '-'}</b><span>Plek</span></div>
@@ -242,7 +248,7 @@ $('zoek').addEventListener('input', teken);
 
 let eerste = true;
 luister(data => {
-  stand = bereken(data); ko = knockout(data);
+  stand = bereken(data); ko = knockout(data); zetGrens(data);
   $('tnaam').hidden = !data.naam; $('tnaam').textContent = data.naam || '';
   if (data.naam) document.title = 'Live stand ' + data.naam;
   $('live').className = 'live';

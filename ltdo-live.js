@@ -42,7 +42,7 @@ export async function luister(cb, fout) {
     demoLuisteraars.add(cb);
     if (demoKanaal) demoKanaal.onmessage = () => demoLuisteraars.forEach(f => f(demoLees()));
     addEventListener('storage', e => { if (e.key === DEMO_KEY) cb(demoLees()); });
-    cb(demoLees());
+    setTimeout(() => cb(demoLees()), 0);
     return;
   }
   const { fs, ref } = await firebase();
@@ -101,7 +101,8 @@ async function werkBij(velden) {
   await fs.updateDoc(ref, u);
 }
 
-export const startKO = (seeds, grootte = 16, direct = 8) => werkBij({ ko: { seeds, grootte, direct, gestart: Date.now() }, koUitslagen: null });
+export const startKO = (seeds, grootte = 16, direct = 8, volgorde = null) => werkBij({ ko: { seeds, grootte, direct, gestart: Date.now(), ...(volgorde ? { volgorde } : {}) }, koUitslagen: null });
+export const bewaarKOPlan = plan => werkBij({ koPlan: plan });
 export const stopKO = () => werkBij({ ko: null, koUitslagen: null });
 export const bewaarKOUitslag = (id, uitslag) => werkBij({ ['koUitslagen.' + id]: uitslag || null });
 export const bewaarFormaat = formaat => werkBij({ formaat });
@@ -162,11 +163,11 @@ export function bereken(data) {
       for (const [s, lv, lt, av, t, won] of [[a, r.l1, r.l2, r.a1, m.p2, r.w === 1], [b, r.l2, r.l1, r.a2, m.p1, r.w === 2]]) {
         s.g++; won ? s.w++ : s.v++;
         s.lv += lv; s.lt += lt; s.somGem += av;
-        s.wedstrijden.push({ nr: m.nr, ronde: m.ronde, tegen: t, won, legs: lv + '-' + lt, gem: av });
+        s.wedstrijden.push({ nr: m.nr, ronde: m.ronde, inhaal: !!m.inhaal, tegen: t, won, legs: lv + '-' + lt, gem: av });
       }
     } else {
-      a.wedstrijden.push({ nr: m.nr, ronde: m.ronde, tegen: m.p2, open: true });
-      b.wedstrijden.push({ nr: m.nr, ronde: m.ronde, tegen: m.p1, open: true });
+      a.wedstrijden.push({ nr: m.nr, ronde: m.ronde, inhaal: !!m.inhaal, tegen: m.p2, open: true });
+      b.wedstrijden.push({ nr: m.nr, ronde: m.ronde, inhaal: !!m.inhaal, tegen: m.p1, open: true });
     }
   }
   const lijst = [...S.values()].map(s => { const g = s.g ? s.somGem / s.g : 0; return { ...s, gem: g, gem2: Math.round(g * 100) }; });
@@ -200,14 +201,18 @@ export function leesSchema(tekst) {
   const schema = [], fouten = [];
   data.forEach((r, i) => {
     let nr, ronde, p1, p2;
-    if (r.length >= 4 && /^\d+$/.test(r[0]) && /^\d+$/.test(r[1])) [nr, ronde, p1, p2] = r;
+    const rondeCel = c => /^\d+$/.test(c) || INHAAL.test(c);
+    if (r.length >= 4 && /^\d+$/.test(r[0]) && rondeCel(r[1])) [nr, ronde, p1, p2] = r;
     else if (r.length >= 3) [ronde, p1, p2] = r;
     else { fouten.push('Regel ' + (i + 1) + ' heeft te weinig kolommen'); return; }
-    ronde = parseInt(ronde, 10);
-    if (!ronde || !p1 || !p2) { fouten.push('Regel ' + (i + 1) + ' is niet compleet'); return; }
+    const inhaal = INHAAL.test(ronde);
+    ronde = inhaal ? 0 : parseInt(ronde, 10);
+    if ((!ronde && !inhaal) || !p1 || !p2) { fouten.push('Regel ' + (i + 1) + ' is niet compleet'); return; }
     if (p1 === p2) fouten.push('Regel ' + (i + 1) + ': ' + p1 + ' speelt tegen zichzelf');
-    schema.push({ nr: nr ? parseInt(nr, 10) : schema.length + 1, ronde, p1, p2 });
+    schema.push({ nr: nr ? parseInt(nr, 10) : schema.length + 1, ronde, p1, p2, ...(inhaal ? { inhaal: true } : {}) });
   });
+  const laatste = Math.max(0, ...schema.filter(m => !m.inhaal).map(m => m.ronde));
+  schema.forEach(m => { if (m.inhaal) m.ronde = laatste + 1; });
   const nrs = new Set();
   schema.forEach(m => { if (nrs.has(m.nr)) fouten.push('Wedstrijdnummer ' + m.nr + ' komt dubbel voor'); nrs.add(m.nr); });
   const tel = new Map(), paren = new Set(), perRonde = new Map();
@@ -228,7 +233,11 @@ export function leesSchema(tekst) {
     const vrij = tel.size % 2 === 1;
     [...tel].filter(([, n]) => n !== max && !(vrij && n === max - 1)).forEach(([p, n]) => fouten.push(p + ' heeft ' + n + ' wedstrijden in plaats van ' + max));
   }
-  return { schema, spelers: tel.size, rondes: new Set(schema.map(m => m.ronde)).size, fouten };
+  return { schema, spelers: tel.size, rondes: new Set(schema.filter(m => !m.inhaal).map(m => m.ronde)).size, inhaal: schema.filter(m => m.inhaal).length, fouten };
+}
+const INHAAL = /^\s*inhaal/i;
+export const rondeLabel = m => m.inhaal ? 'Inhaalronde' : 'Ronde ' + m.ronde;
+export function rondeKort(m) { return m.inhaal ? 'Inhaal' : String(m.ronde);
 }
 
 export function loot(namen, rondes) {
@@ -247,6 +256,23 @@ export function loot(namen, rondes) {
   const gekozen = alle.sort(() => Math.random() - .5).slice(0, Math.min(rondes, n - 1));
   const schema = [];
   gekozen.forEach((paren, r) => paren.forEach(([a, b]) => schema.push({ nr: schema.length + 1, ronde: r + 1, p1: a, p2: b })));
+  if (n !== lijst.filter(Boolean).length) {
+    // oneven: de vrije spelers spelen in een inhaalronde tegen elkaar, zodat iedereen evenveel wedstrijden heeft
+    const vrij = gekozen.map(paren => lijst.find(p => p && !paren.some(x => x.includes(p))));
+    const gespeeld = new Set(schema.map(m => [m.p1, m.p2].sort().join('|')));
+    const koppel = (rest) => {
+      if (rest.length < 2) return [];
+      const [a, ...ander] = rest;
+      for (let i = 0; i < ander.length; i++) {
+        if (gespeeld.has([a, ander[i]].sort().join('|'))) continue;
+        const verder = koppel(ander.filter((_, j) => j !== i));
+        if (verder) return [[a, ander[i]], ...verder];
+      }
+      return null;
+    };
+    const paren = koppel(vrij.length % 2 ? vrij.slice(0, -1) : vrij) || [];
+    paren.forEach(([a, b]) => schema.push({ nr: schema.length + 1, ronde: gekozen.length + 1, p1: a, p2: b, inhaal: true }));
+  }
   return schema;
 }
 
@@ -264,6 +290,12 @@ function seedVolgorde(K) {
   let o = [1];
   while (o.length < K) { const m = o.length * 2 + 1; o = o.flatMap(s => [s, m - s]); }
   return o;
+}
+// Geloot schema: de beste 4 (bij 4 spelers de beste 2) blijven uit elkaar, de rest komt op een willekeurige plek
+export function lootVolgorde(K) {
+  const o = seedVolgorde(K), vast = K >= 8 ? 4 : 2;
+  const los = o.filter(s => s > vast).sort(() => Math.random() - .5);
+  return o.map(s => s <= vast ? s : los.shift());
 }
 
 export function knockout(data) {
@@ -290,7 +322,7 @@ export function knockout(data) {
     rondes.push({ k: 'T', naam: 'Tussenronde', matches: T });
   }
   const slotNaar = slot => slot <= D ? s(slot) : { naam: W['T' + slot] || null, label: 'Winnaar ' + slot + '-' + (2 * K + 1 - slot) };
-  const o = seedVolgorde(K);
+  const o = Array.isArray(ko.volgorde) && ko.volgorde.length === K ? ko.volgorde : seedVolgorde(K);
   let vorige = null;
   for (let n = K; n >= 2; n /= 2) {
     const k = 'R' + n, ms = [];
@@ -304,7 +336,7 @@ export function knockout(data) {
   }
   const alle = rondes.flatMap(r => r.matches);
   const naamVan = k => (rondes.find(r => r.k === k) || {}).naam || k;
-  return { rondes, alle, seeds: sd, formaat, K, D, kampioen: W.F || null, gestart: ko.gestart, naamVan };
+  return { rondes, alle, seeds: sd, formaat, K, D, geloot: !!ko.volgorde, kampioen: W.F || null, gestart: ko.gestart, naamVan };
 }
 
 export function koVoorSpeler(ko, naam) {

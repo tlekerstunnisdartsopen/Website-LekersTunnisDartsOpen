@@ -147,6 +147,7 @@ select{min-height:38px;padding:6px 12px;border-radius:12px;border:1px solid var(
         <div class="ks">
           <label>Spelers in de knock-out<select id="koK"><option value="4">4 (halve finale)</option><option value="8">8 (kwartfinale)</option><option value="16" selected>16 (laatste 16)</option><option value="32">32 (laatste 32)</option></select></label>
           <label>Direct door<input id="koD" type="number" min="0" max="32" value="8" inputmode="numeric"></label>
+          <label>Indeling<select id="koL"><option value="vast">Vast: 1 tegen 16, 2 tegen 15…</option><option value="loot">Loten: beste 4 uit elkaar</option></select></label>
         </div>
         <p class="hint" id="koUitleg" style="margin:0"></p>
         <ul class="fouten" id="koCheck"></ul>
@@ -203,7 +204,7 @@ select{min-height:38px;padding:6px 12px;border-radius:12px;border:1px solid var(
 <div class="toast" id="toast" role="status"></div>
 
 <script type="module">
-import { luister, bereken, leesUitslag, getal, bewaarSchema, bewaarUitslag, bewaarBeslis, opInlog, inloggen, uitloggen, leesSchema, testSchema, loot, gelijkeGroepen, gem, fmt, isDemo, knockout, koOpzet, startKO, stopKO, bewaarKOUitslag, bewaarFormaat, TOERNOOI, maakId, maakToernooi, luisterLijst } from './ltdo-live.js?v=4';
+import { luister, bereken, leesUitslag, getal, bewaarSchema, bewaarUitslag, bewaarBeslis, opInlog, inloggen, uitloggen, leesSchema, testSchema, loot, rondeLabel, rondeKort, gelijkeGroepen, gem, fmt, isDemo, knockout, koOpzet, lootVolgorde, bewaarKOPlan, startKO, stopKO, bewaarKOUitslag, bewaarFormaat, TOERNOOI, maakId, maakToernooi, luisterLijst } from './ltdo-live.js?v=6';
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 let stand = null, ruw = {}, ko = null, sel = null, gestart = false, geplakt = null, lijst = {};
@@ -231,7 +232,7 @@ document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
 
 function start() {
   luisterLijst(l => { lijst = l; tekenLijst(); });
-  luister(data => { ruw = data; stand = bereken(data); ko = knockout(data); teken(); tekenLijst(); }, () => toast('Geen verbinding met de database'));
+  luister(data => { ruw = data; stand = bereken(data); ko = knockout(data); zetPlan(); teken(); tekenLijst(); }, () => toast('Geen verbinding met de database'));
   $('zoek').focus();
 }
 
@@ -245,14 +246,14 @@ function teken() {
   const open = stand.schema.filter(m => !u[m.nr] && past(m, q));
   const rondeNu = Math.min(...stand.schema.filter(m => !u[m.nr]).map(m => m.ronde));
   open.sort((a, b) => (String(b.nr) === q) - (String(a.nr) === q) || a.ronde - b.ronde || a.nr - b.nr);
-  $('open').innerHTML = open.slice(0, 40).map(m => `<button class="m" type="button" data-nr="${m.nr}"><span class="nr">Ronde ${m.ronde}<b>#${m.nr}</b></span><span class="a">${esc(m.p1)}</span><span class="vs">VS</span><span class="b">${esc(m.p2)}</span></button>`).join('');
+  $('open').innerHTML = open.slice(0, 40).map(m => `<button class="m" type="button" data-nr="${m.nr}"><span class="nr">${rondeLabel(m)}<b>#${m.nr}</b></span><span class="a">${esc(m.p1)}</span><span class="vs">VS</span><span class="b">${esc(m.p2)}</span></button>`).join('');
   $('openHint').textContent = !stand.totaal ? 'Er is nog geen schema. Plak het schema in het tabblad Schema.' : !open.length ? (q ? 'Geen open wedstrijd gevonden.' : 'Alle wedstrijden zijn gespeeld.') : (open.length > 40 ? 'Eerste 40 van ' + open.length + ' open wedstrijden. Zoek om te filteren.' : open.length + ' open wedstrijden') + (isFinite(rondeNu) && !q ? ' · bezig met ronde ' + rondeNu : '');
 
   const q2 = $('zoek2').value.trim().toLowerCase();
   const gesp = stand.schema.filter(m => u[m.nr] && past(m, q2)).sort((a, b) => (u[b.nr].t || 0) - (u[a.nr].t || 0));
   $('gesp').innerHTML = gesp.map(m => {
     const r = leesUitslag(u[m.nr]), w1 = r.w === 1;
-    return `<tr><td>#${m.nr}</td><td>${m.ronde}</td><td class="ok">${esc(w1 ? m.p1 : m.p2)}</td><td>${esc(w1 ? m.p2 : m.p1)}</td><td>${w1 ? r.l1 + '-' + r.l2 : r.l2 + '-' + r.l1}</td><td>${fmt(w1 ? r.a1 : r.a2)} / ${fmt(w1 ? r.a2 : r.a1)}</td><td><button class="btn s" data-edit="${m.nr}">Wijzig</button></td></tr>`;
+    return `<tr><td>#${m.nr}</td><td>${rondeKort(m)}</td><td class="ok">${esc(w1 ? m.p1 : m.p2)}</td><td>${esc(w1 ? m.p2 : m.p1)}</td><td>${w1 ? r.l1 + '-' + r.l2 : r.l2 + '-' + r.l1}</td><td>${fmt(w1 ? r.a1 : r.a2)} / ${fmt(w1 ? r.a2 : r.a1)}</td><td><button class="btn s" data-edit="${m.nr}">Wijzig</button></td></tr>`;
   }).join('') || '<tr><td colspan="7" class="hint">Nog geen uitslagen.</td></tr>';
 
   const gr = gelijkeGroepen(stand);
@@ -262,7 +263,7 @@ function teken() {
     return `<div class="grp" data-g="${i}"><b>${g[0].w} overwinningen · gem. ${fmt(g[0].gem)}</b> ${vast ? '<span class="ok">· volgorde vastgezet</span>' : '<span class="err">· nog beslissen</span>'}<ol>${g.map((s, j) => `<li data-n="${esc(s.naam)}"><span>${j + 1}. ${esc(s.naam)}</span><button class="btn s" data-op="${j}" ${j ? '' : 'disabled'}>↑</button></li>`).join('')}</ol><div class="row" style="margin-top:10px"><button class="btn s p" data-vast="${i}">Volgorde vastzetten</button>${vast ? `<button class="btn s" data-los="${i}">Loslaten</button>` : ''}</div></div>`;
   }).join('') : '<p class="hint">Er zijn op dit moment geen spelers die precies gelijk staan.</p>';
 
-  $('huidig').textContent = stand.totaal ? stand.totaal + ' wedstrijden · ' + stand.spelers.length + ' spelers · ' + new Set(stand.schema.map(m => m.ronde)).size + ' rondes' : 'Nog geen schema opgeslagen.';
+  $('huidig').textContent = stand.totaal ? stand.totaal + ' wedstrijden · ' + stand.spelers.length + ' spelers · ' + new Set(stand.schema.filter(m => !m.inhaal).map(m => m.ronde)).size + ' rondes' + (stand.schema.some(m => m.inhaal) ? ' + inhaalronde' : '') : 'Nog geen schema opgeslagen.';
   tekenKO();
 }
 
@@ -284,6 +285,20 @@ $('tnieuw').onclick = async () => {
   location.search = '?t=' + encodeURIComponent(id);
 };
 const rnaam = k => ko.naamVan(k);
+var planGezet = false;
+function zetPlan() {
+  if (planGezet || !ruw.koPlan) return;
+  planGezet = true;
+  const p = ruw.koPlan;
+  if (p.grootte) $('koK').value = String(p.grootte);
+  if (p.direct != null) $('koD').value = p.direct;
+  if (p.loting) $('koL').value = p.loting;
+}
+var planTimer = null;
+function bewaarPlan() {
+  clearTimeout(planTimer);
+  planTimer = setTimeout(() => { const o = koInstelling(); bewaarKOPlan({ grootte: o.K, direct: o.D, loting: $('koL').value }).catch(() => {}); }, 600);
+}
 function koInstelling() {
   const K = parseInt($('koK').value, 10), D = Math.max(0, Math.min(K, parseInt($('koD').value, 10) || 0));
   return koOpzet(K, D);
@@ -292,7 +307,7 @@ function tekenKO() {
   $('koStart').hidden = !!ko; $('koBezig').hidden = !ko;
   if (!ko) {
     const c = [], open = stand.totaal - stand.gespeeld, sp = stand.spelers, o = koInstelling();
-    $('koUitleg').textContent = o.D >= o.K ? 'Plek 1 t/m ' + o.K + ' gaan direct de knock-out in. Geen tussenronde.' : (o.D ? 'Plek 1 t/m ' + o.D + ' direct door. ' : '') + 'Plek ' + (o.D + 1) + ' t/m ' + o.totaal + ' spelen een tussenronde om ' + o.tussen + (o.tussen === 1 ? ' plek.' : ' plekken.');
+    $('koUitleg').textContent = ($('koL').value === 'loot' ? 'De plekken in het schema worden geloot, de beste ' + (o.K >= 8 ? 4 : 2) + ' blijven uit elkaar. ' : '') + (o.D >= o.K ? 'Plek 1 t/m ' + o.K + ' gaan direct de knock-out in. Geen tussenronde.' : (o.D ? 'Plek 1 t/m ' + o.D + ' direct door. ' : '') + 'Plek ' + (o.D + 1) + ' t/m ' + o.totaal + ' spelen een tussenronde om ' + o.tussen + (o.tussen === 1 ? ' plek.' : ' plekken.'));
     if (sp.length < o.totaal) c.push('Er zijn ' + sp.length + ' spelers, maar deze opzet heeft er ' + o.totaal + ' nodig. Kies minder spelers in de knock-out of meer direct door.');
     if (open > 0) c.push('Er zijn nog ' + open + ' wedstrijden niet ingevuld.');
     const top = sp.slice(0, o.totaal + 1).filter(s => s.gelijk && s.plek <= o.totaal);
@@ -318,7 +333,7 @@ $('koGo').onclick = async () => {
   const sp = stand.spelers, open = stand.totaal - stand.gespeeld;
   const o = koInstelling();
   if (!confirm('Knock-out starten met de huidige top ' + o.totaal + '?' + (open ? '\n\nLet op: er zijn nog ' + open + ' wedstrijden niet ingevuld.' : ''))) return;
-  await startKO(sp.slice(0, o.totaal).map(s => s.naam), o.K, o.D);
+  await startKO(sp.slice(0, o.totaal).map(s => s.naam), o.K, o.D, $('koL').value === 'loot' ? lootVolgorde(o.K) : null);
   toast('Knock-out gestart');
 };
 $('koStop').onclick = async () => {
@@ -330,8 +345,9 @@ $('fmtOpslaan').onclick = async () => {
   $('koFmt').querySelectorAll('input').forEach(i => { const v = parseInt(i.value, 10); if (v >= 1) f[i.dataset.k] = v; });
   await bewaarFormaat(f); toast('Aantal legs opgeslagen');
 };
-['koK', 'koD'].forEach(i => $(i).addEventListener('input', () => { if ($('koD').value === '' ) return; tekenKO(); }));
-$('koK').addEventListener('change', () => { $('koD').value = Math.floor(parseInt($('koK').value, 10) / 2); tekenKO(); });
+['koK', 'koD'].forEach(i => $(i).addEventListener('input', () => { if ($('koD').value === '' ) return; tekenKO(); bewaarPlan(); }));
+$('koK').addEventListener('change', () => { $('koD').value = Math.floor(parseInt($('koK').value, 10) / 2); tekenKO(); bewaarPlan(); });
+$('koL').addEventListener('change', () => { tekenKO(); bewaarPlan(); });
 $('koRondes').addEventListener('click', e => { const b = e.target.closest('[data-ko]'); if (b && !b.disabled) kiesKO(b.dataset.ko); });
 
 $('zoek').addEventListener('input', teken);
@@ -355,7 +371,7 @@ function openForm(s, r) {
 }
 function kies(nr) {
   const m = stand.schema.find(x => x.nr === nr);
-  openForm({ type: 'g', id: nr, p1: m.p1, p2: m.p2, titel: 'Wedstrijd #' + nr, sub: 'Ronde ' + m.ronde, first: null }, leesUitslag(stand.uitslagen[nr]));
+  openForm({ type: 'g', id: nr, p1: m.p1, p2: m.p2, titel: 'Wedstrijd #' + nr, sub: rondeLabel(m), first: null }, leesUitslag(stand.uitslagen[nr]));
 }
 function kiesKO(id) {
   const m = ko.alle.find(x => x.id === id);
@@ -433,7 +449,7 @@ function controleerPlak() {
   const r = leesSchema(t);
   geplakt = r.schema;
   $('sMsg').className = 'msg ' + (r.fouten.length ? 'w' : 'ok');
-  $('sMsg').textContent = r.schema.length + ' wedstrijden · ' + r.spelers + ' spelers · ' + r.rondes + ' rondes' + (r.fouten.length ? ' · ' + r.fouten.length + ' aandachtspunten' : ' · ziet er goed uit');
+  $('sMsg').textContent = r.schema.length + ' wedstrijden · ' + r.spelers + ' spelers · ' + r.rondes + ' rondes' + (r.inhaal ? ' + inhaalronde (' + r.inhaal + ')' : '') + (r.fouten.length ? ' · ' + r.fouten.length + ' aandachtspunten' : ' · ziet er goed uit');
   $('sFout').innerHTML = r.fouten.slice(0, 50).map(f => '<li>' + esc(f) + '</li>').join('');
   $('sOpslaan').disabled = !r.schema.length;
 }
@@ -445,14 +461,14 @@ $('sLoot').onclick = () => {
   if (new Set(namen).size !== namen.length) { $('lootInfo').textContent = 'Er staan dubbele namen in de lijst.'; return; }
   const max = namen.length % 2 ? namen.length : namen.length - 1;
   const s = loot(namen, r);
-  $('lootInfo').textContent = (r > max ? 'Met ' + namen.length + ' spelers kunnen er maximaal ' + max + ' rondes. Er zijn er ' + max + ' geloot. ' : '') + (namen.length % 2 ? 'Oneven aantal: elke ronde is één speler vrij, dus een paar spelers spelen één wedstrijd minder.' : '');
-  $('plak').value = 'Nr\tRonde\tSpeler 1\tSpeler 2\n' + s.map(m => [m.nr, m.ronde, m.p1, m.p2].join('\t')).join('\n');
+  $('lootInfo').textContent = (r > max ? 'Met ' + namen.length + ' spelers kunnen er maximaal ' + max + ' rondes. Er zijn er ' + max + ' geloot. ' : '') + (namen.length % 2 ? 'Oneven aantal: elke ronde is één speler vrij. De vrije spelers spelen in de inhaalronde tegen elkaar, zodat iedereen evenveel wedstrijden speelt.' + (Math.min(r, max) % 2 ? ' Bij een oneven aantal rondes blijft er één speler over die één wedstrijd minder speelt.' : '') : '');
+  $('plak').value = 'Nr\tRonde\tSpeler 1\tSpeler 2\n' + s.map(m => [m.nr, m.inhaal ? 'Inhaal' : m.ronde, m.p1, m.p2].join('\t')).join('\n');
   controleerPlak();
   $('plak').scrollIntoView({ behavior: 'smooth', block: 'center' });
 };
 $('sTest').onclick = () => {
   const s = testSchema(64, 6);
-  $('plak').value = 'Nr\tRonde\tSpeler 1\tSpeler 2\n' + s.map(m => [m.nr, m.ronde, m.p1, m.p2].join('\t')).join('\n');
+  $('plak').value = 'Nr\tRonde\tSpeler 1\tSpeler 2\n' + s.map(m => [m.nr, m.inhaal ? 'Inhaal' : m.ronde, m.p1, m.p2].join('\t')).join('\n');
   controleerPlak();
 };
 $('sOpslaan').onclick = async () => {
