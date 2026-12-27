@@ -25,6 +25,8 @@ const DEELNEMERS = [
   { dartnaam: "The Magic", vorige: "" },
   { dartnaam: "BuzZzyY", vorige: "" },
   { dartnaam: "Kakito", vorige: "" },
-  { dartnaam: "Cheerio", vorige: "" }
+  { dartnaam: "Cheerio", vorige: "" },
+  { dartnaam: "Dr. Ploetker", vorige: "Deelnemer besloten editie" },
+  { dartnaam: "Milolaathetlukken", vorige: "" }
 ];
 const MAX_PLEKKEN = 0;
