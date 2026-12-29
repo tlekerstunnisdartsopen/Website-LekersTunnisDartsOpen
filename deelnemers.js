@@ -30,6 +30,7 @@ const DEELNEMERS = [
   { dartnaam: "Milolaathetlukken", vorige: "" },
   { dartnaam: "The Bullet", vorige: "" },
   { dartnaam: "The Snowman", vorige: "" },
-  { dartnaam: "The Big Gayf", vorige: "" }
+  { dartnaam: "The Big Gayf", vorige: "" },
+  { dartnaam: "THE LEFT DESTROYER", vorige: "Deelnemer besloten editie" },
 ];
-const MAX_PLEKKEN = 0;
+const MAX_PLEKKEN = 64;
