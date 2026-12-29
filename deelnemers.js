@@ -27,6 +27,9 @@ const DEELNEMERS = [
   { dartnaam: "Kakito", vorige: "" },
   { dartnaam: "Cheerio", vorige: "" },
   { dartnaam: "Dr. Ploetker", vorige: "Deelnemer besloten editie" },
-  { dartnaam: "Milolaathetlukken", vorige: "" }
+  { dartnaam: "Milolaathetlukken", vorige: "" },
+  { dartnaam: "The Bullet", vorige: "" },
+  { dartnaam: "The Snowman", vorige: "" },
+  { dartnaam: "The Big Gayf", vorige: "" }
 ];
 const MAX_PLEKKEN = 0;
