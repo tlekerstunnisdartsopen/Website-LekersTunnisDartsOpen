@@ -32,5 +32,11 @@ const DEELNEMERS = [
   { dartnaam: "The Snowman", vorige: "" },
   { dartnaam: "The Big Gayf", vorige: "" },
   { dartnaam: "THE LEFT DESTROYER", vorige: "Deelnemer besloten editie" },
+  { dartnaam: "The Plumber", vorige: "" },
+  { dartnaam: "High Voltage", vorige: "" },
+  { dartnaam: "Dynamite", vorige: "" },
+  { dartnaam: "De Kwaaije", vorige: "" },
+  { dartnaam: "Buurman", vorige: "" },
+  { dartnaam: "En Buurman", vorige: "" },
 ];
 const MAX_PLEKKEN = 64;
